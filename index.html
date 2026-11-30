@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>STG 4th Ed. Complete Specific Diagnosis CDS</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0d9488;
+      --bg: #ffffff;
+      --card: #fafafa;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --chip-bg: #e0f2fe;
+      --chip-text: #0369a1;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; min-height: 100vh; background: #ffffff; color: var(--text); overflow-x: hidden; line-height: 1.5; }
+    .app { width: 100%; max-width: 100%; min-height: 100vh; margin: 0; background: #ffffff; padding: 14px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    h1 { font-size: 1.15rem; margin: 0 0 4px; color: #0f4c81; }
+    .sub { font-size: 0.81rem; color: #4b5563; margin-bottom: 12px; }
+    .pill-usage { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .nav-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn { padding: 7px 11px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #fafafa; }
+    .direct-dx-card { border: 1.5px solid #0f766e; background: #f0fdfa; position: relative; }
+    .input-wrap { position: relative; }
+    .card h3 { margin: 12px 0 6px; font-size: 0.95rem; color: #1f2937; }
+    .card h3:first-child { margin-top: 0; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin: 6px 0 3px; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: #fff; color: #111827; }
+    textarea { min-height: 68px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 9px; font-size: 0.96rem; font-weight: 700; cursor: pointer; background: #0f4c81; color: #fff; margin-top: 8px; touch-action: manipulation; }
+    .btn-direct { background: #0f766e; color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: #111827; }
+    .step { display: none; }
+    .step.active { display: block; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; }
+    ul { margin: 6px 0 12px; padding-left: 18px; }
+    li { margin-bottom: 6px; font-size: 0.9rem; line-height: 1.45; }
+    .cc-tag { font-size: 0.82rem; color: #0369a1; background: #f0f9ff; border: 1px solid #bae6fd; padding: 8px 10px; border-radius: 8px; margin-bottom: 10px; }
+    .stg-sx-box { background: linear-gradient(135deg, #f0f9ff 0%, #f0fdfa 100%); border: 1px solid #99f6e4; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .stg-sx-title { font-size: 0.88rem; font-weight: 800; color: #0f766e; margin-bottom: 8px; }
+    .sx-pill-list { display: flex; flex-direction: column; gap: 6px; }
+    .sx-pill { background: #ffffff; border: 1px solid #5eead4; color: #115e59; font-size: 0.85rem; font-weight: 600; padding: 7px 11px; border-radius: 8px; }
+    .inv-table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.85rem; background: #fff; border-radius: 8px; overflow: hidden; }
+    .inv-table th, .inv-table td { border: 1px solid #e2e8f0; padding: 8px 9px; text-align: left; vertical-align: top; }
+    .inv-table th { background: #eff6ff; color: #0f4c81; font-weight: 700; }
+    .contra-box { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 9px; padding: 10px; margin-top: 8px; margin-bottom: 10px; font-size: 0.88rem; }
+    .teach-box { background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e; border-radius: 9px; padding: 10px; margin-bottom: 10px; font-size: 0.88rem; }
+    .final-dx-box { background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; border-radius: 9px; padding: 10px; margin-top: 10px; font-size: 0.9rem; }
+    .copy-status { font-size: 0.84rem; color: #065f46; font-weight: 700; margin-top: 6px; }
+    .suggest-box { display: none; margin-top: 6px; border: 1.5px solid #0f766e; border-radius: 10px; background: #ffffff; max-height: 260px; overflow-y: auto; box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14); z-index: 25; }
+    .suggest-box.open { display: block; }
+    .suggest-header { font-size: 0.74rem; font-weight: 700; color: #0f766e; background: #f0fdfa; padding: 6px 10px; border-bottom: 1px solid #ccfbf1; display: flex; justify-content: space-between; }
+    .suggest-item { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.86rem; }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover, .suggest-item.active-item { background: #e0f2fe; }
+    .suggest-title { font-weight: 700; color: #0f172a; }
+    .suggest-title mark { background: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 2px; font-weight: 800; }
+    .suggest-meta { font-size: 0.72rem; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 2px 6px; border-radius: 5px; white-space: nowrap; font-weight: 700; }
+    .ref-header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1rem; }
+    .ref-header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .ref-brand h2 { font-size: 1.1rem; font-weight: 700; margin: 0; }
+    .ref-brand p { font-size: 0.8rem; opacity: 0.88; margin: 2px 0 0; }
+    .stats { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.78rem; }
+    .stat-badge { background: rgba(255,255,255,0.16); padding: 0.28rem 0.65rem; border-radius: 999px; font-weight: 600; }
+    .controls { margin-top: 0.85rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .search-box { position: relative; width: 100%; }
+    .search-box input { width: 100%; padding: 0.65rem 2.5rem 0.65rem 0.9rem; border-radius: 10px; border: none; font-size: 0.95rem; background: #fff; color: #1e293b; }
+    .clear-btn { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); background: #e2e8f0; border: none; color: #1e293b; border-radius: 6px; padding: 0.2rem 0.5rem; font-size: 0.78rem; cursor: pointer; display: none; }
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0.75rem; }
+    .diag-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.85rem 0.95rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.6rem; }
+    .diag-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+    .sec-code { font-size: 0.75rem; font-weight: 700; color: var(--accent); background: #f0fdfa; border: 1px solid #ccfbf1; padding: 0.15rem 0.45rem; border-radius: 5px; }
+    .page-tag { font-size: 0.75rem; font-weight: 700; color: var(--chip-text); background: var(--chip-bg); padding: 0.15rem 0.5rem; border-radius: 5px; }
+    .diag-name { font-size: 0.92rem; font-weight: 700; color: #1e293b; margin-top: 0.35rem; }
+    .diag-preview { font-size: 0.78rem; color: #475569; margin-top: 0.25rem; }
+    .diag-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.45rem; border-top: 1px dashed #e2e8f0; flex-wrap: wrap; }
+    .select-check { display: flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: #64748b; cursor: pointer; margin: 0; }
+    .copy-btn { background: var(--primary); color: #fff; border: none; border-radius: 6px; padding: 0.32rem 0.65rem; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .copy-btn.use-btn { background: #0f766e; }
+    .copy-btn.copied { background: var(--accent); }
+    .selection-bar { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--primary-dark); color: #fff; padding: 0.65rem 1rem; border-radius: 12px; display: none; align-items: center; gap: 0.75rem; z-index: 30; }
+    .selection-bar.visible { display: flex; }
+    .selection-bar button { background: var(--accent); color: #fff; border: none; border-radius: 7px; padding: 0.38rem 0.75rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .selection-bar button.secondary { background: rgba(255,255,255,0.18); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div>
+        <h1>STG 4th Ed. Complete Specific Diagnosis CDS</h1>
+        <div class="sub">2-Page Shortcut + 4-Page Workflow (Page 1 Input → Page 2 Specific Signs/Symptoms → Page 3 Specific Investigations → Page 4 Treatment)</div>
+      </div>
+      <div id="usagePill" class="pill-usage">Cases Completed: 0</div>
+    </div>
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" onclick="switchView('clinicalView', this)">Clinical Workflow</button>
+      <button type="button" class="tab-btn" onclick="switchView('indexView', this)">All Specific Diagnoses</button>
+    </div>
+    <div id="clinicalView" class="view active">
+      <!-- PAGE 1 -->
+      <div id="step1" class="step active">
+        <span class="badge">Page 1 • Specific Diagnosis Search &amp; Direct 2-Page Shortcut</span>
+        <div class="card">
+          <h3>Patient &amp; Vitals (Optional)</h3>
+          <div class="row">
+            <div><label for="age">Age</label><input id="age" type="text" placeholder="e.g. 28" /></div>
+            <div><label for="weight">Weight (kg)</label><input id="weight" type="number" step="0.1" placeholder="e.g. 60" /></div>
+          </div>
+          <div class="row">
+            <div><label for="bp">BP (mmHg)</label><input id="bp" type="text" placeholder="120/80" /></div>
+            <div><label for="spo2">SpO2 (%)</label><input id="spo2" type="text" placeholder="98" /></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Chief Complaint / Specific Diagnosis (4-Page Flow)</h3>
+          <div class="input-wrap">
+            <textarea id="cc" autocomplete="off" spellcheck="false" placeholder="ስፔሊንግ ጻፍ (ለምሳሌ Amoebiasis, Typhoid Fever, Hypertension, Appendicitis, Pericarditis, Thyroid Storm...) — በመጀመሪያ ስፔሊንግ በቅደም ተከተል ይመጣል..."></textarea>
+            <div id="ccSuggest" class="suggest-box"></div>
+          </div>
+          <label for="ccDuration">Duration</label>
+          <input id="ccDuration" type="text" placeholder="e.g. 3 days" />
+          <button type="button" class="btn" onclick="goStep2()">Continue to Page 2 (Signs &amp; Symptoms) →</button>
+        </div>
+        <div class="card direct-dx-card">
+          <h3>Direct Specific Diagnosis (2-Page Shortcut)</h3>
+          <div class="input-wrap">
+            <input id="directDiagnosis" type="text" autocomplete="off" spellcheck="false" placeholder="Specific Diagnosis ጻፍ (ለምሳሌ Amoebiasis, Typhoid, COPD, DKA, Appendicitis)..." />
+            <div id="directSuggest" class="suggest-box"></div>
+          </div>
+          <button type="button" class="btn btn-direct" onclick="goDirectPage2()">Direct Diagnosis → (2-Page Treatment)</button>
+        </div>
+      </div>
+      <!-- PAGE 2: STG 4th Ed. Signs & Symptoms -->
+      <div id="step2" class="step">
+        <span class="badge">Page 2 • STG 4th Ed. Signs &amp; Symptoms</span>
+        <div class="card" id="step2Card"></div>
+        <button type="button" class="btn" onclick="goStep3()">Continue to Page 3 (Investigations) →</button>
+        <button type="button" class="btn btn-secondary" onclick="showStep('step1')">← Back to Page 1</button>
+      </div>
+      <!-- PAGE 3: Investigations & Expected Results -->
+      <div id="step3" class="step">
+        <span class="badge">Page 3 • Investigations &amp; Expected Findings</span>
+        <div class="card" id="step3Card"></div>
+        <button type="button" class="btn" onclick="goStep4()">Continue to Page 4 (Treatment Summary) →</button>
+        <button type="button" class="btn btn-secondary" onclick="showStep('step2')">← Back to Page 2</button>
+      </div>
+      <!-- PAGE 4: Treatment Summary -->
+      <div id="step4" class="step">
+        <span id="step4Badge" class="badge">Page 4 • Specific Treatment Summary</span>
+        <div class="card" id="finalSummary"></div>
+        <button type="button" class="btn" onclick="copySummaryText()">Copy Summary</button>
+        <p id="copyStatusMsg" class="copy-status"></p>
+        <button type="button" class="btn btn-secondary" onclick="showStep('step1')">← Back to Start</button>
+      </div>
+    </div>
+    <div id="indexView" class="view">
+      <div class="ref-header">
+        <div class="ref-header-top">
+          <div class="ref-brand">
+            <h2>All Specific Diagnoses &amp; STG 4th Ed. Treatments</h2>
+            <p id="subtitleCount">Individual Specific Diagnoses • Specific Signs/Symptoms, Specific Investigations &amp; Complete Treatment</p>
+          </div>
+          <div class="stats">
+            <span class="stat-badge" id="totalCountBadge">ጠቅላላ: 0</span>
+            <span class="stat-badge" id="visibleCountBadge">የሚታዩ: 0</span>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="search-box">
+            <input type="text" id="searchInput" autocomplete="off" placeholder="Specific Diagnosis ስም፣ መድኃኒት ወይም ገፅ ፈልግ...">
+            <button type="button" class="clear-btn" id="clearSearchBtn">✕</button>
+          </div>
+        </div>
+      </div>
+      <div id="mainContent"></div>
+    </div>
+  </div>
+  <div class="selection-bar" id="selectionBar">
+    <span id="selectedCountText">0 ተመርጠዋል</span>
+    <button type="button" id="copySelectedBtn">ቅዳ</button>
+    <button type="button" class="secondary" id="clearSelectionBtn">አጥፋ</button>
+  </div>
+  <script>
+    const RAW_SPECIFIC_DIAGNOSES = [
+      // --- CHAPTER 1 - 3: GENERAL / EMERGENCY CONDITIONS ---
+      {
+        section: "1.1", name: "ANAPHYLAXIS (ANAPHYLACTIC SHOCK)", page: 2,
+        symptoms: ["Rapid onset (minutes to hours) after allergen exposure (drugs, insect stings, foods, contrast) of generalized urticaria, pruritus, flushing, or angioedema of lips/tongue/uvula", "Respiratory compromise (stridor, hoarseness, severe bronchospasm/wheezing, hypoxia) and/or sudden hypotension/syncope (SBP <90 mmHg)"],
+        investigations: [
+          { test: "Clinical Emergency Diagnosis & Continuous Vital Signs / Pulse Oximetry", expected: "Acute multi-system skin/mucosal + respiratory/cardiovascular compromise (do NOT delay Epinephrine waiting for laboratory tests)" }
+        ],
+        firstLine: "IMMEDIATE Epinephrine (Adrenaline 1:1000, 1 mg/mL) 0.3–0.5 mg (0.3–0.5 mL) IM into mid-anterolateral thigh (children: 0.01 mg/kg IM, max 0.3 mg), repeat every 5–15 min if needed + Supine position with elevated legs (unless severe dyspnea) + High-flow O2 (10–15 L/min) + Normal Saline 1000–2000 mL IV rapid bolus (children: 20 mL/kg) (Route: IM/IV/Inhalation • Duration: Immediate emergency).",
+        secondLine: "Adjuncts (ONLY AFTER Epinephrine): Salbutamol 2.5–5 mg nebulized (for persistent bronchospasm) + Hydrocortisone 100–200 mg IV (or Prednisolone 50 mg PO) + Diphenhydramine 25–50 mg IV/IM or Cetirizine 10 mg PO (Route: IV/IM/PO/Inhalation • Duration: 1–3 days).",
+        surgical: "Emergency cricothyroidotomy or endotracheal intubation if severe laryngeal edema obstructs airway.",
+        nutrition: "NPO until airway and hemodynamics are completely stabilized.",
+        nonPharm: "Remove offending trigger immediately (stop IV infusion/drug), observe for at least 6–12 hours for biphasic rebound reaction, provide epinephrine auto-injector/allergy alert card."
+      },
+      {
+        section: "2.1", name: "ACUTE POISONING AND DRUG OVERDOSE (ORGANOPHOSPHATE, PARACETAMOL, CARBON MONOXIDE)", page: 12,
+        symptoms: ["Organophosphate/Carbamate: SLUDGE/DUMBBELLS cholinergic toxidrome (salivation, lacrimation, urination, diarrhea, bronchorrhea, bronchospasm, bradycardia, miosis, fasciculations)", "Paracetamol overdose: nausea/vomiting (0–24h), RUQ pain & transaminitis (24–72h), fulminant hepatic failure (72–96h); Carbon monoxide: headache, confusion, cherry-red mucosae, coma"],
+        investigations: [
+          { test: "Blood Glucose, Electrolytes, RFTs, LFTs, INR, ABG & 12-Lead ECG", expected: "Metabolic acidosis, hypoglycemia/hyperglycemia, QT/QRS prolongation, or elevated ALT/AST & INR (in paracetamol hepatotoxicity)" },
+          { test: "Serum Paracetamol Level (at ≥4h post-ingestion) / Carboxyhemoglobin / RBC Cholinesterase", expected: "Plots above Rumack-Matthew treatment line; suppressed cholinesterase in organophosphate poisoning" }
+        ],
+        firstLine: "ABCDE stabilization + Decontamination: Activated Charcoal 50 g PO/NG (children: 1 g/kg) within 1–2h of ingestion (CONTRAINDICATED in corrosives, hydrocarbons, heavy metals, or unprotected airway); Organophosphate Poisoning: Atropine 2–5 mg IV stat, doubling dose every 5 min until atropinization (clear lungs, HR >80–100, dry skin) + Pralidoxime 1–2 g IV; Paracetamol Overdose: N-Acetylcysteine (NAC) IV (150 mg/kg over 1h, then 50 mg/kg over 4h, then 100 mg/kg over 16h) or PO (140 mg/kg load then 70 mg/kg q4h ×17 doses) (Route: IV/PO • Duration: Acute).",
+        secondLine: "Opioid Overdose: Naloxone 0.4–2 mg IV/IM/IN q2–3min; Benzodiazepine Overdose: supportive airway care (Flumazenil avoided if seizure/TCA risk); Carbon Monoxide: 100% High-flow O2 via non-rebreather mask; TCA Overdose (QRS >100 ms): Sodium Bicarbonate 1–2 mEq/kg IV bolus (Route: IV/IM/Inhalation • Duration: Acute).",
+        surgical: "Endoscopy within 12–24h for severe caustic/corrosive ingestion; hemodialysis for severe methanol, ethylene glycol, lithium, or salicylate toxicity.",
+        nutrition: "NPO until airway protective reflexes intact and GI decontamination/endoscopy completed.",
+        nonPharm: "Wash skin/remove contaminated clothes in organophosphate exposure (wear PPE), psychiatric suicide evaluation for intentional self-poisoning."
+      },
+      {
+        section: "3.1", name: "SHOCK (HYPOVOLEMIC, DISTRIBUTIVE / ANAPHYLACTIC & OBSTRUCTIVE)", page: 42,
+        symptoms: ["Systemic tissue hypoperfusion: SBP <90 mmHg (or MAP <65 mmHg or drop >40 mmHg from baseline), tachycardia, tachypnea, oliguria (<0.5 mL/kg/hr), and altered mental status", "Hypovolemic: cold clammy skin, flat neck veins, dry mucosae; Distributive (septic/anaphylactic): warm flushed skin initially, bounding pulses; Obstructive (tamponade/tension pneumothorax/massive PE): distended JVP, muffled heart sounds or absent breath sounds"],
+        investigations: [
+          { test: "Point-of-Care Lactate, Blood Glucose, CBC, Crossmatch, Electrolytes, RFTs & Blood Gas", expected: "Elevated serum lactate (>2 mmol/L), metabolic acidosis, low Hb (hemorrhagic shock), or prerenal azotemia" },
+          { test: "Bedside eFAST / Echocardiography, Chest X-Ray & 12-Lead ECG", expected: "Collapsed IVC (hypovolemia), pericardial tamponade, pneumothorax, RV strain (massive PE), or LV failure" }
+        ],
+        firstLine: "ABCDE + High-flow O2 + 2 wide-bore (14–16G) IV cannulae: Hypovolemic Shock: Ringer's Lactate or Normal Saline 1000–2000 mL rapid IV bolus (children: 20 mL/kg) + Crossmatched PRBC transfusion if hemorrhagic; Septic/Distributive Shock: 30 mL/kg IV crystalloid + Early empiric IV antibiotics + Norepinephrine IV infusion (0.05–1 mcg/kg/min) if MAP <65 mmHg; Anaphylactic Shock: Epinephrine 0.3–0.5 mg IM stat (Route: IV/IM • Duration: Immediate emergency).",
+        secondLine: "Refractory vasodilatory shock: Add Vasopressin or Hydrocortisone 50 mg IV q6h; Neurogenic shock (bradycardia + hypotension after spinal cord injury): IV crystalloids + Norepinephrine/Phenylephrine + Atropine if severe bradycardia (Route: IV • Duration: ICU).",
+        surgical: "Immediate surgical hemostasis for hemorrhagic shock, needle/tube thoracostomy for tension pneumothorax, pericardiocentesis for cardiac tamponade, or thrombolysis/embolectomy for massive PE.",
+        nutrition: "Strict NPO during acute shock resuscitation.",
+        nonPharm: "Foley catheter for strict hourly urine output (target ≥0.5 mL/kg/hr), continuous ECG/BP/SpO2 and serial lactate monitoring."
+      },
+      {
+        section: "3.2", name: "FEVER OF UNKNOWN ORIGIN (FUO)", page: 56,
+        symptoms: ["Documented fever >38.3°C (101°F) on multiple occasions lasting >3 weeks without a clear diagnosis after 1 week of thorough inpatient or 3 outpatient investigations", "Associated constitutional symptoms: night sweats, unintentional weight loss, malaise, arthralgias, lymphadenopathy, or hepatosplenomegaly"],
+        investigations: [
+          { test: "Comprehensive Baseline Panel: CBC/Peripheral Film, ESR, CRP, 3 Sets of Blood Cultures, Urinalysis/Culture, LFTs, RFTs, HIV, Malaria Film & Chest X-Ray", expected: "Screens for occult infections (extrapulmonary TB, infective endocarditis, brucellosis, occult abscess, HIV), autoimmune disease, or malignancy" },
+          { test: "Targeted Second-Tier Workup: Abdominal/Pelvic Ultrasound or CT, Echocardiography, ANA/RF, Bone Marrow/Lymph Node Biopsy", expected: "Identifies deep intra-abdominal abscess, lymphadenopathy, vegetations, granulomatous disease, or occult lymphoma/leukemia" }
+        ],
+        firstLine: "AVOID empirical blind antibiotics or corticosteroids in stable patients (they mask or worsen occult TB, endocarditis, or lymphoma)! Treat confirmed etiology specifically (e.g., 2RHZE/4RH for TB, targeted IV antibiotics for endocarditis/abscess) + Paracetamol 500–1000 mg PO TID–QID for symptomatic fever relief (Route: PO • Duration: Diagnostic phase).",
+        secondLine: "Empiric anti-TB therapy (2RHZE/4RH) ONLY after thorough negative workup when clinical/radiologic suspicion of disseminated/extrapulmonary TB remains high in endemic settings (Route: PO • Duration: 6 months).",
+        surgical: "Diagnostic excisional lymph node biopsy, liver biopsy, or image-guided drainage of occult abscess.",
+        nutrition: "High-calorie, high-protein diet and generous oral hydration to offset febrile catabolism.",
+        nonPharm: "Stop all non-essential medications (rule out drug fever), detailed travel/animal/occupational/sexual history, serial physical examinations."
+      },
+      // --- CHAPTER 8 (REMAINING): VIRAL & SYSTEMIC FUNGAL INFECTIONS ---
+      {
+        section: "8.1", name: "ACUTE VIRAL HEPATITIS (HAV / HEV)", page: 268,
+        symptoms: ["Prodromal phase (1–2 weeks): anorexia, profound nausea/vomiting, aversion to smoking/food, fatigue, malaise, low-grade fever, and dull RUQ discomfort", "Icteric phase: dark tea-colored urine, pale clay-colored stools, scleral/cutaneous jaundice, and tender smooth hepatomegaly (most HAV/HEV cases are self-limiting; HEV carries high fulminant hepatitis risk in pregnant women)"],
+        investigations: [
+          { test: "Liver Function Tests (ALT, AST, Total/Direct Bilirubin, ALP) & PT/INR", expected: "Markedly elevated serum aminotransferases (ALT/AST often >500–1,000 IU/L) and conjugated hyperbilirubinemia; prolonged INR (>1.5) indicates acute liver failure" },
+          { test: "Viral Hepatitis Serology (Anti-HAV IgM, Anti-HEV IgM, HBsAg, Anti-HBc IgM, Anti-HCV)", expected: "Positive Anti-HAV IgM or Anti-HEV IgM confirms acute enterically transmitted viral hepatitis" }
+        ],
+        firstLine: "Supportive care is the mainstay (no specific antiviral needed for uncomplicated acute HAV/HEV): Adequate oral hydration + Balanced high-calorie diet + Antiemetic if severe vomiting (Metoclopramide 10 mg PO/IV q8h cautiously) (Route: PO/IV • Duration: 2–4 weeks).",
+        secondLine: "Acute Liver Failure (coagulopathy INR >1.5 + hepatic encephalopathy): Urgent ICU/referral care, IV 10% Dextrose maintenance (prevent hypoglycemia), Lactulose for encephalopathy, Vitamin K 10 mg IV daily ×3 days (Route: IV/PO • Duration: Acute).",
+        surgical: "Not applicable.",
+        nutrition: "Small frequent high-calorie, carbohydrate-rich meals (better tolerated in morning); STRICT abstinence from alcohol and avoidance of fatty foods if nauseated.",
+        nonPharm: "STRICTLY AVOID hepatotoxic drugs (Paracetamol, NSAIDs, isoniazid, herbal remedies); enteric isolation/handwashing & safe water sanitation; monitor INR and mental status for fulminant hepatitis (especially HEV in pregnancy)."
+      },
+      {
+        section: "8.2", name: "YELLOW FEVER", page: 272,
+        symptoms: ["Acute phase (3–4 days): sudden high fever, chills, severe headache, lumbosacral backache, myalgias, nausea/vomiting, facial flushing, conjunctival injection, and Faget's sign (relative bradycardia despite high fever)", "Toxic phase (after brief 24h remission in ~15%): recurring high fever, deep jaundice, epigastric pain, hematemesis ('black vomit'), epistaxis/gingival bleeding, oliguria/AKI, and delirium/coma"],
+        investigations: [
+          { test: "Yellow Fever RT-PCR (Days 1–5) or Yellow Fever IgM ELISA (after Day 5) + Malaria Film", expected: "Detects Yellow Fever viral RNA or specific IgM antibodies; excludes malaria, viral hepatitis, and relapsing fever" },
+          { test: "CBC, LFTs (AST/ALT, Bilirubin), RFTs, Coagulation (PT/INR, Platelets) & Urinalysis", expected: "Leukopenia, thrombocytopenia, markedly elevated AST > ALT, hyperbilirubinemia, prolonged INR, and heavy albuminuria" }
+        ],
+        firstLine: "No specific antiviral drug — Intensive Supportive Care: IV Crystalloid resuscitation (Normal Saline/Ringer's Lactate) + Paracetamol 500–1000 mg PO/IV q6–8h for fever/pain (STRICTLY AVOID Aspirin and NSAIDs due to hemorrhage risk) + Omeprazole 40 mg IV/PO daily for GI bleeding prophylaxis (Route: IV/PO • Duration: Acute).",
+        secondLine: "Hemorrhagic / Toxic phase complications: Fresh Frozen Plasma (FFP) / Platelet / PRBC transfusion for active bleeding/coagulopathy, 10% Dextrose IV for hypoglycemia, and renal/hepatic support (Route: IV • Duration: ICU).",
+        surgical: "Not applicable.",
+        nutrition: "Oral fluids/ORS if tolerating; IV maintenance fluids with dextrose if persistent vomiting.",
+        nonPharm: "Mandatory immediate public health outbreak notification, nurse patient under mosquito bed net (prevents Aedes mosquito transmission), Yellow Fever 17D vaccination for prevention."
+      },
+      {
+        section: "8.4", name: "DENGUE FEVER (DENGUE & SEVERE DENGUE)", page: 345,
+        symptoms: ["Febrile phase (2–7 days): abrupt high fever, severe frontal/retro-orbital headache, severe myalgias and arthralgias ('breakbone fever'), nausea/vomiting, flushed skin, and maculopapular rash", "Critical phase (around defervescence, Days 3–7 — Warning Signs): severe abdominal pain, persistent vomiting, mucosal bleeding, lethargy/restlessness, liver enlargement >2 cm, rising hematocrit with rapid platelet drop, ascites/pleural effusion, or Dengue Shock Syndrome (narrow pulse pressure ≤20 mmHg)"],
+        investigations: [
+          { test: "Serial CBC (Hematocrit & Platelet Count) + Dengue NS1 Antigen (Days 1–5) / Dengue IgM (≥Day 5)", expected: "Leukopenia, progressive thrombocytopenia (<100,000/µL), and rising hematocrit (≥20% hemoconcentration from plasma leakage); positive NS1 or IgM" },
+          { test: "Malaria Blood Film/RDT, LFTs, Blood Glucose & Chest X-Ray / Abdominal Ultrasound", expected: "Excludes malaria; ultrasound detects gallbladder wall edema, ascites, or pleural effusion" }
+        ],
+        firstLine: "Group A (Uncomplicated Dengue without warning signs): Oral hydration (ORS, fruit juice, water ~2–3 L/day) + Paracetamol 500–1000 mg PO q6h PRN fever/pain (max 4 g/day; STRICTLY AVOID Aspirin, Ibuprofen, Diclofenac, and IM injections); Group B (Warning signs): Judicious isotonic IV Crystalloids (Normal Saline/Ringer's Lactate starting 5–7 mL/kg/hr ×1–2h, tapering to 2–3 mL/kg/hr per serial hematocrit & UOP) (Route: PO/IV • Duration: 3–7 days).",
+        secondLine: "Group C (Severe Dengue / Dengue Shock Syndrome): Rapid IV Crystalloid bolus 10–20 mL/kg over 15–30 min (or Colloid if refractory shock), tapering strictly as hematocrit falls and pulse pressure widens; PRBC/Platelet/FFP transfusion ONLY for significant overt hemorrhage (Route: IV • Duration: ICU).",
+        surgical: "Not applicable.",
+        nutrition: "Frequent oral fluids and light nutritious meals; avoid dark-colored foods/drinks that mimic melena/hematemesis.",
+        nonPharm: "Monitor hematocrit, platelets, pulse pressure, capillary refill, and urine output (target 0.5 mL/kg/hr) every 1–4 hours during critical phase; mosquito bed net protection."
+      },
+      {
+        section: "8.25.1", name: "RABIES (CLINICAL ENCEPHALITIS)", page: 475,
+        symptoms: ["Prodromal stage (2–10 days): fever, malaise, headache, and paresthesias, itching, or neuropathic pain at the healed animal-bite site", "Acute neurologic stage: Furious rabies (80%) — extreme agitation, hydrophobia (painful laryngopharyngeal spasms on attempting to drink), aerophobia, hypersalivation, autonomic instability; Paralytic rabies (20%) — ascending flaccid paralysis progressing to coma and cardiorespiratory arrest"],
+        investigations: [
+          { test: "Clinical Diagnosis & Animal Exposure History (± Saliva/Nuchal Skin Biopsy RT-PCR / CSF Analysis)", expected: "Pathognomonic hydrophobia/aerophobia following rabid animal bite; normal or mild lymphocytic pleocytosis in CSF" }
+        ],
+        firstLine: "Once clinical rabies symptoms appear, the disease is virtually 100% fatal — Provide compassionate palliative and comfort care: Deep sedation and anxiolysis with Diazepam 10–20 mg IV/PR q2–4h (or Midazolam) + Haloperidol 5 mg IV/IM q4–6h for severe agitation/hallucinations + Morphine 5–10 mg IV/SC q4h for pain and air hunger (Route: IV/IM/SC/PR • Duration: Comfort care).",
+        secondLine: "Anticholinergic (Hyoscine/Atropine) to reduce distressing hypersalivation; avoid distressing oral fluids/drafts that trigger hydrophobic/aerophobic spasms (Route: IV/SC • Duration: Comfort care).",
+        surgical: "Not applicable.",
+        nutrition: "IV maintenance fluids for comfort; do NOT force oral fluids or food (triggers severe painful pharyngeal spasms).",
+        nonPharm: "Quiet, dim, draft-free isolation room, strict standard/droplet barrier precautions for healthcare workers (wear gloves, gown, mask, eye protection against saliva exposure), counsel family and administer PEP to any exposed contacts."
+      },
+      {
+        section: "8.29", name: "MEASLES (RUBEOLA)", page: 504,
+        symptoms: ["Prodrome (2–4 days): high fever, malaise, and the '3 Cs' — Cough, Coryza, and Conjunctivitis, followed by pathognomonic Koplik spots (tiny white-bluish grains on erythematous buccal mucosa opposite molars)", "Exanthem phase: erythematous maculopapular rash starting behind ears and along hairline, spreading cephalocaudally over face, trunk, and extremities, coalescing and fading with brownish desquamation"],
+        investigations: [
+          { test: "Clinical Diagnosis + Measles-Specific IgM Serology (for outbreak surveillance)", expected: "Classic 3 Cs + Koplik spots + cephalocaudal maculopapular rash; positive serum measles IgM" },
+          { test: "Chest X-Ray & Pulse Oximetry (if respiratory distress/pneumonia suspected)", expected: "Evaluates secondary bacterial pneumonia, laryngotracheobronchitis (croup), or otitis media" }
+        ],
+        firstLine: "Vitamin A supplementation (mandatory for all cases to reduce mortality and blindness): <6 months: 50,000 IU PO; 6–11 months: 100,000 IU PO; ≥12 months & adults: 200,000 IU PO once daily for 2 consecutive days (give a 3rd dose 2–4 weeks later if signs of xerophthalmia/Bitot's spots) + Paracetamol 10–15 mg/kg (adults: 500–1000 mg) PO q6–8h + Hydration (Route: PO • Duration: 2 days).",
+        secondLine: "Treat secondary bacterial complications promptly: Pneumonia → Amoxicillin PO or Ceftriaxone/Ampicillin + Gentamicin IV; Acute Otitis Media → Amoxicillin; Purulent Conjunctivitis → Tetracycline 1% eye ointment TID ×7 days; Mouth ulcers → Gentian violet 0.25% paint or saline mouthwashes (Route: PO/IV/Topical • Duration: 5–10 days).",
+        surgical: "Not applicable.",
+        nutrition: "Continue breastfeeding and frequent high-calorie, soft nutritious meals; ORS if diarrhea/dehydration occurs.",
+        nonPharm: "Airborne isolation until 4 days after rash onset, notify public health authorities immediately, vaccinate susceptible contacts within 72 hours of exposure."
+      },
+      {
+        section: "8.30", name: "CHICKENPOX (VARICELLA)", page: 506,
+        symptoms: ["Mild prodromal fever/malaise followed by intensely pruritic generalized rash starting on trunk/face/scalp and spreading centrifugally", "Characteristic 'crops' of lesions in all stages simultaneously (macules → papules → clear vesicles on an erythematous base ['dewdrop on a rose petal'] → pustules → crusts), including oral/mucosal lesions"],
+        investigations: [
+          { test: "Clinical Dermatologic Examination (+ Chest X-Ray if dyspnea/pneumonia)", expected: "Pleomorphic pruritic vesicular rash in different stages of evolution; bilateral nodular/interstitial infiltrates if varicella pneumonia" }
+        ],
+        firstLine: "Uncomplicated Chickenpox in Healthy Children: Symptomatic relief — Calamine lotion topically + Cetirizine 5–10 mg PO daily (or Chlorpheniramine) for severe pruritus + Paracetamol 10–15 mg/kg PO q6h for fever (STRICTLY AVOID Aspirin/salicylates due to Reye's syndrome risk) (Route: PO/Topical • Duration: 7–10 days).",
+        secondLine: "Adolescents/Adults (>12 yrs), Chronic Skin/Lung Disease, or Severe Disease (within 24–48h of rash): Acyclovir 800 mg PO 5 times daily for 7 days; Immunocompromised, Pregnant with Pneumonia, or Disseminated Varicella: Acyclovir 10 mg/kg IV q8h for 7–10 days (Route: PO/IV • Duration: 7–10 days).",
+        surgical: "Not applicable.",
+        nutrition: "Adequate hydration and cool soft foods if painful oral vesicles are present.",
+        nonPharm: "Keep fingernails trimmed short and bathe daily with mild soap/water to prevent secondary bacterial skin superinfection (impetigo/cellulitis); isolate until all vesicles have completely crusted over (away from pregnant women, neonates, and immunocompromised)."
+      },
+      {
+        section: "8.31", name: "MUMPS (INFECTIOUS PAROTITIS)", page: 508,
+        symptoms: ["Prodrome of low-grade fever, headache, myalgia, malaise, and earache/jaw pain worsened by chewing or sour foods", "Painful unilateral (25%) or bilateral (75%) parotid gland swelling obscuring the angle of the mandible and lifting the earlobe upward and outward; erythematous Stensen's duct orifice"],
+        investigations: [
+          { test: "Clinical Diagnosis (+ Serum Amylase / Lipase if pancreatitis suspected)", expected: "Tender parotid enlargement lifting the earlobe; elevated serum amylase (from parotitis or pancreatitis)" }
+        ],
+        firstLine: "Self-limiting viral illness — Supportive care: Paracetamol 500–1000 mg PO q6–8h (children: 10–15 mg/kg) OR Ibuprofen 400 mg PO TID for parotid pain and fever + Warm or cold compresses over swollen parotid glands (Route: PO/Topical • Duration: 5–7 days).",
+        secondLine: "Epididymo-orchitis (post-pubertal males): Bed rest, scrotal elevation/support, ice packs, and Ibuprofen/Naproxen analgesia (avoid routine antibiotics unless bacterial infection proven) (Route: PO/Supportive • Duration: 7–10 days).",
+        surgical: "Not applicable.",
+        nutrition: "Soft, bland diet requiring minimal chewing; generous oral fluids; avoid acidic/sour foods and citrus juices that stimulate painful salivation.",
+        nonPharm: "Droplet isolation for 5 days after onset of parotid swelling; monitor for complications (aseptic meningitis, pancreatitis, orchitis, sensorineural deafness)."
+      },
+      {
+        section: "8.32", name: "INFLUENZA (SEASONAL & SEVERE INFLUENZA)", page: 509,
+        symptoms: ["Abrupt onset of high fever, chills, severe headache, generalized myalgias/arthralgias, prostration, dry non-productive cough, sore throat, and nasal congestion", "Danger signs of severe/complicated influenza: dyspnea, tachypnea, SpO2 <92%, purulent sputum (secondary bacterial pneumonia), confusion, or dehydration"],
+        investigations: [
+          { test: "Clinical Diagnosis & Pulse Oximetry (+ Nasopharyngeal RT-PCR / Rapid Antigen in outbreaks/inpatients)", expected: "Acute febrile respiratory syndrome during influenza activity; Chest X-Ray if dyspnea/hypoxia to rule out primary viral or secondary S. pneumoniae / S. aureus pneumonia" }
+        ],
+        firstLine: "Uncomplicated Influenza in Low-Risk Patients: Supportive care — Rest, generous oral hydration, Paracetamol 500–1000 mg PO q6–8h or Ibuprofen 400 mg PO TID (avoid Aspirin in children/adolescents), and saline nasal sprays (Route: PO/Supportive • Duration: 5–7 days).",
+        secondLine: "Severe Hospitalized Influenza or High-Risk Patients (pregnant, elderly ≥65, chronic heart/lung/renal/liver disease, immunocompromised, severe obesity) ideally within 48h of onset: Oseltamivir 75 mg PO BID for 5 days (plus Ceftriaxone + Cloxacillin/Azithromycin if secondary bacterial pneumonia suspected) (Route: PO/IV • Duration: 5–7 days).",
+        surgical: "Not applicable.",
+        nutrition: "Generous oral fluids and light nutritious meals.",
+        nonPharm: "Droplet and hand hygiene precautions, respiratory etiquette, annual seasonal influenza vaccination for high-risk groups and healthcare workers."
+      },
+      {
+        section: "8.33", name: "COVID-19 (SARS-CoV-2 INFECTION)", page: 511,
+        symptoms: ["Mild-to-Moderate: fever, dry cough, fatigue, myalgia, sore throat, nasal congestion, headache, anosmia/ageusia, or diarrhea with SpO2 ≥94% on room air", "Severe/Critical: dyspnea, tachypnea (RR ≥30/min), hypoxemia (SpO2 <90–94%), bilateral lung infiltrates, ARDS, septic shock, or thromboembolism"],
+        investigations: [
+          { test: "Nasopharyngeal Swab SARS-CoV-2 Rapid Antigen Test or RT-PCR & Pulse Oximetry (SpO2)", expected: "Positive SARS-CoV-2 antigen/RNA; SpO2 <90–94% defines severe hypoxemic COVID-19" },
+          { test: "Chest X-Ray / CT, CBC, CRP, D-Dimer, LFTs, RFTs & Blood Glucose", expected: "Bilateral peripheral/basilar ground-glass opacities or consolidations; lymphopenia, elevated CRP/D-dimer" }
+        ],
+        firstLine: "Mild-to-Moderate (SpO2 ≥94%, no pneumonia): Home isolation, hydration, Paracetamol 500–1000 mg PO q6–8h PRN fever/myalgia (Nirmatrelvir/ritonavir if high-risk & available within 5 days); Severe/Critical COVID-19 (SpO2 <90–94% or requiring O2): Supplemental O2 (nasal cannula → face mask → non-rebreather/HFNC to maintain SpO2 92–96%) + Dexamethasone 6 mg PO/IV once daily for up to 10 days + Thromboprophylaxis with Enoxaparin 40 mg SC once daily (or UFH 5000 IU SC BID) (Route: Inhalation/PO/IV/SC • Duration: 7–10 days).",
+        secondLine: "Progressive severe inflammation/hypoxia despite Dexamethasone: Add Tocilizumab or Baricitinib (where available); add empiric antibiotics (Ceftriaxone + Azithromycin) ONLY if bacterial co-infection is clinically suspected (Route: IV/PO • Duration: Per hospital protocol).",
+        surgical: "Endotracheal intubation and lung-protective mechanical ventilation if refractory hypoxemic respiratory failure/ARDS.",
+        nutrition: "High-protein, high-calorie nutrition and adequate hydration; monitor blood glucose closely while on Dexamethasone.",
+        nonPharm: "Awake prone positioning (for non-intubated hypoxemic patients), strict airborne/droplet PPE infection control, COVID-19 vaccination."
+      },
+      {
+        section: "8.34", name: "FUNGAL SYSTEMIC INFECTIONS (CRYPTOCOCCAL MENINGITIS, PCP & HISTOPLASMOSIS)", page: 515,
+        symptoms: ["Cryptococcal Meningitis (advanced HIV, CD4 <100): subacute severe headache, fever, nausea/vomiting, photophobia, visual changes, and altered mentation (neck stiffness often subtle)", "Pneumocystis jirovecii Pneumonia (PCP): insidious progressive exertional dyspnea, dry non-productive cough, fever, and severe exercise desaturation; Disseminated Histoplasmosis: prolonged fever, weight loss, hepatosplenomegaly, pancytopenia, mucosal ulcers, and umbilicated skin papules"],
+        investigations: [
+          { test: "Cryptococcal: Serum & CSF CrAg, Lumbar Puncture Opening Pressure, India Ink & Fungal Culture", expected: "Markedly elevated CSF opening pressure (>25 cm H2O), positive CSF CrAg, lymphocytic pleocytosis, low CSF glucose" },
+          { test: "PCP: Pulse Oximetry (Resting/Exertional), Chest X-Ray, LDH & Sputum/BAL Stain; Histoplasmosis: Bone Marrow/Skin Biopsy, Blood Culture & Urinary/Serum Antigen", expected: "PCP: bilateral perihilar interstitial/'bat-wing' ground-glass infiltrates and elevated LDH; Histoplasmosis: intracellular budding yeasts in macrophages and pancytopenia" }
+        ],
+        firstLine: "Cryptococcal Meningitis Induction (2 wks): Amphotericin B deoxycholate 1 mg/kg/day IV (or Liposomal Amphotericin B 3–4 mg/kg/day IV) PLUS Flucytosine 100 mg/kg/day PO in 4 divided doses ×7 days followed by Fluconazole 1200 mg PO daily ×7 days (OR Amphotericin B + Fluconazole 1200 mg/day ×14 days), followed by Consolidation (Fluconazole 800 mg/day ×8 wks) & Maintenance (Fluconazole 200 mg/day); PCP: Cotrimoxazole (TMP 15–20 mg/kg/day + SMX 75–100 mg/kg/day) PO/IV in 3–4 divided doses ×21 days + Prednisolone (40 mg BID ×5d, 40 mg daily ×5d, 20 mg daily ×11d) if PaO2 <70 mmHg or SpO2 <92%; Disseminated Histoplasmosis: Liposomal Amphotericin B 3 mg/kg IV daily ×1–2 wks then Itraconazole 200 mg PO BID ×12 mos (Route: IV/PO • Duration: 3 wks to 12 mos).",
+        secondLine: "PCP sulfa allergy: Clindamycin 600 mg IV/PO q8h + Primaquine 30 mg PO daily ×21 days (check G6PD); Secondary prophylaxis for PCP: Cotrimoxazole 960 mg PO daily until CD4 >200 for ≥3 months (Route: PO/IV • Duration: 21d / Ongoing).",
+        surgical: "Serial therapeutic lumbar punctures (daily if needed to reduce CSF opening pressure <20 cm H2O) for raised intracranial pressure in Cryptococcal Meningitis.",
+        nutrition: "High-calorie, high-protein nutritional support; IV Normal Saline pre-hydration + K+/Mg2+ supplementation during Amphotericin B infusion.",
+        nonPharm: "Monitor RFTs, K+, Mg2+, and CBC twice weekly on Amphotericin B; DELAY ART initiation by 4–6 weeks in Cryptococcal Meningitis (and 2 weeks in PCP) to prevent life-threatening IRIS."
+      },
+      // --- CHAPTER 16 & 17 (REMAINING): ENT & OPHTHALMOLOGY ---
+      {
+        section: "17.7", name: "CATARACT", page: 804,
+        symptoms: ["Gradual, painless, progressive blurring or clouding of vision over months to years", "Glare and haloes around bright lights (especially night driving), faded/yellowed color perception, frequent eyeglass prescription changes, and absent red reflex with white/opacified pupillary lens on penlight exam"],
+        investigations: [
+          { test: "Visual Acuity Testing (Snellen Chart), Pupillary Light Reflex & Direct Ophthalmoscopy / Slit-Lamp Exam", expected: "Reduced visual acuity not fully correctable with pinhole; diminished/absent red reflex and opacified crystalline lens" },
+          { test: "Ocular B-Scan Ultrasound (if dense cataract obscures fundus) & Fasting Blood Glucose", expected: "Rules out retinal detachment/vitreous hemorrhage behind dense cataract; screens for diabetes mellitus" }
+        ],
+        firstLine: "No medical eye drops or drugs can reverse or cure cataracts — When visual impairment interferes with daily activities, reading, or livelihood: Refer to ophthalmologist for definitive Cataract Extraction Surgery with Intraocular Lens (IOL) implantation (SICS or Phacoemulsification) (Route: Surgical • Duration: Definitive).",
+        secondLine: "Temporary updated spectacle refraction and brighter reading illumination while awaiting cataract surgery (Route: Optical • Duration: Interim).",
+        surgical: "Small Incision Cataract Surgery (SICS) or Phacoemulsification with posterior chamber IOL implantation; post-op Prednisolone acetate 1% + Ciprofloxacin/Chloramphenicol eye drops for 4 weeks.",
+        nutrition: "Diet rich in antioxidant fruits and vegetables; optimal glycemic control in diabetic patients.",
+        nonPharm: "Protective sunglasses against UV radiation, smoking cessation, urgent ophthalmology referral if congenital leukocoria ('white pupil') is seen in an infant/child (prevents amblyopia)."
+      },
+      {
+        section: "17.8", name: "REFRACTIVE ERRORS (MYOPIA, HYPEROPIA, ASTIGMATISM & PRESBYOPIA)", page: 806,
+        symptoms: ["Painless blurred vision at distance (myopia/nearsightedness), near (hyperopia/presbyopia in age >40 yrs), or all distances with distortion (astigmatism)", "Squinting to see clearly, eye strain (asthenopia), and frontal headaches after prolonged reading or screen use"],
+        investigations: [
+          { test: "Visual Acuity with Pinhole Test & Objective/Subjective Refraction (Retinoscopy / Autorefractor)", expected: "Visual acuity improves significantly when looking through a 1–2 mm pinhole (confirms refractive error rather than organic retinal/optic nerve disease)" }
+        ],
+        firstLine: "Accurate refraction and prescription of corrective eyeglasses (concave minus lenses for myopia, convex plus lenses for hyperopia/presbyopia, cylindrical lenses for astigmatism) (Route: Optical • Duration: Ongoing).",
+        secondLine: "Contact lenses (with strict lens hygiene counseling to prevent infective keratitis) or refractive laser surgery (LASIK/PRK) in selected adults (Route: Optical/Surgical • Duration: Ongoing).",
+        surgical: "Refractive surgery (LASIK/PRK) at specialized eye centers for eligible adults with stable refraction.",
+        nutrition: "Balanced diet.",
+        nonPharm: "Regular eye check-ups every 1–2 years (especially school-aged children to prevent amblyopia and poor school performance), adequate lighting for reading."
+      },
+      {
+        section: "17.9", name: "RETINOPATHY (DIABETIC & HYPERTENSIVE RETINOPATHY)", page: 808,
+        symptoms: ["Often completely asymptomatic in early non-proliferative stages despite sight-threatening lesions", "Late symptoms: progressive painless visual blur, sudden shower of 'floaters' or dark cobwebs (vitreous hemorrhage), curtain-like visual field loss (tractional retinal detachment), or central vision distortion (macular edema)"],
+        investigations: [
+          { test: "Dilated Fundoscopic Examination (Direct/Indirect Ophthalmoscopy or Slit-Lamp Biomicroscopy)", expected: "Diabetic: microaneurysms, dot-blot hemorrhages, hard exudates, cotton-wool spots, venous beading, neovascularization; Hypertensive: arteriolar narrowing, AV nicking, flame hemorrhages, cotton-wool spots, papilledema (Grade IV)" },
+          { test: "HbA1c, Fasting Blood Glucose, Blood Pressure, Lipid Profile & Renal Function (UACR/eGFR)", expected: "Identifies poor glycemic, blood pressure, and lipid control driving microvascular retinopathy" }
+        ],
+        firstLine: "Strict systemic risk-factor control: Glycemic control (HbA1c <7.0–7.5%) + Blood Pressure control (<130/80 mmHg using ACEi/ARB) + Lipid control (Atorvastatin) + Prompt Ophthalmology Referral for retinal staging (Route: PO • Duration: Lifelong).",
+        secondLine: "Sight-threatening Proliferative Diabetic Retinopathy or Diabetic Macular Edema: Intravitreal Anti-VEGF injections (Bevacizumab/Ranibizumab) and/or Pan-Retinal Laser Photocoagulation (PRP) by ophthalmologist (Route: Intravitreal/Laser • Duration: Per specialist).",
+        surgical: "Pars plana vitrectomy for non-clearing vitreous hemorrhage or tractional retinal detachment.",
+        nutrition: "Diabetic and DASH heart-healthy diet (low sugar, low sodium, low saturated fat).",
+        nonPharm: "Mandatory dilated retinal screening at diagnosis and annually in Type 2 DM (and 5 years after onset in Type 1 DM); hypertensive emergency protocol if Grade III/IV malignant hypertensive retinopathy."
+      },
+      {
+        section: "16.5", name: "HEARING LOSS (CONDUCTIVE & SENSORINEURAL)", page: 784,
+        symptoms: ["Difficulty understanding speech (especially in noisy environments), asking others to repeat words, turning up TV/radio volume, or unilateral ear blockage", "Conductive: impacted cerumen, otitis media, TM perforation, otosclerosis; Sensorineural: presbycusis, noise trauma, ototoxic drugs (aminoglycosides, loop diuretics, cisplatin), meningitis, or sudden idiopathic SNHL"],
+        investigations: [
+          { test: "Otoscopy + Tuning Fork Tests (512 Hz Rinne & Weber Tests)", expected: "Conductive: Rinne negative (BC > AC) & Weber lateralizes to affected ear; Sensorineural: Rinne positive (AC > BC) & Weber lateralizes to better ear" },
+          { test: "Pure-Tone Audiometry (and Tympanometry)", expected: "Quantifies decibel (dB) hearing threshold loss and distinguishes conductive air-bone gap from sensorineural loss" }
+        ],
+        firstLine: "Treat reversible conductive causes: Impacted Earwax (Cerumen) → Olive oil / Glycerin / Sodium bicarbonate ear drops ×3–5 days followed by gentle warm-water ear syringing (ONLY if no TM perforation or history of ear surgery); AOM/CSOM → appropriate antibiotic therapy; Sudden Sensorineural Hearing Loss (<72h) → Urgent ENT referral + Prednisolone 60 mg PO daily ×7–14 days (Route: Otic/PO • Duration: 5–14 days).",
+        secondLine: "Permanent bilateral sensorineural or uncorrectable hearing loss: ENT/Audiology referral for Hearing Aids (or cochlear implant evaluation in profound bilateral deafness) (Route: Audiologic • Duration: Lifelong).",
+        surgical: "Tympanoplasty (TM perforation), myringotomy with grommet tubes (chronic otitis media with effusion), or stapedectomy (otosclerosis).",
+        nutrition: "Balanced diet.",
+        nonPharm: "Stop ototoxic medications immediately if feasible, use ear protection in noisy workplaces, speech/language therapy and early hearing screening in children."
+      },
+      {
+        section: "16.6", name: "VERTIGO (ENT / PERIPHERAL VESTIBULAR CAUSES — BPPV, MÉNIÈRE'S & LABYRINTHITIS)", page: 785,
+        symptoms: ["Episodic or acute spinning sensation triggered by head position changes (BPPV), or accompanied by unilateral tinnitus, aural fullness, and fluctuating low-frequency hearing loss (Ménière's disease / Labyrinthitis)", "Horizontal-torsional nystagmus suppressed by visual fixation; absence of focal brainstem/cerebellar signs (no diplopia, dysarthria, or limb ataxia)"],
+        investigations: [
+          { test: "Dix-Hallpike Positional Maneuver, Otoscopy & Audiometry", expected: "BPPV: brief (<60 sec) fatigable upbeating-torsional nystagmus after 2–5 sec latency; Ménière's: low-frequency sensorineural hearing loss on audiogram" }
+        ],
+        firstLine: "BPPV: Canalith Repositioning Procedure (Epley Maneuver) — definitive first-line treatment; Acute Labyrinthitis / Vestibular Attack: Short-term vestibular suppressant for ≤48–72 hours — Dimenhydrinate 50–100 mg PO/IM q6–8h OR Promethazine 25 mg PO/IM q8h OR Meclizine 25 mg PO TID (Route: Physical/PO/IM • Duration: ≤2–3 days).",
+        secondLine: "Ménière's Disease Maintenance: Betahistine 8–16 mg PO TID + Hydrochlorothiazide 25 mg PO daily (diuretic) + strict low-salt diet (<1.5–2 g/day); Bacterial Labyrinthitis (complicating AOM/CSOM): IV Ceftriaxone + urgent ENT referral (Route: PO/IV • Duration: Ongoing).",
+        surgical: "ENT referral for intratympanic gentamicin/steroid or endolymphatic sac surgery in intractable disabling Ménière's disease.",
+        nutrition: "Strict low-sodium diet (<1.5–2 g/day) and avoid caffeine, alcohol, and nicotine in Ménière's disease.",
+        nonPharm: "Discontinue vestibular suppressants after 48–72 hours so central vestibular compensation can occur; Brandt-Daroff vestibular rehabilitation exercises; fall precautions."
+      },
+      {
+        section: "16.7", name: "FOREIGN BODIES IN EAR, NOSE, AND THROAT", page: 785,
+        symptoms: ["Ear: ear fullness, discomfort, decreased hearing, or buzzing/pain (if live insect); Nose: unilateral foul-smelling purulent/blood-tinged nasal discharge and unilateral nasal obstruction in a child", "Throat/Airway/Esophagus: sudden choking, gagging, drooling, dysphagia, odynophagia, coughing, stridor, or unilateral wheezing"],
+        investigations: [
+          { test: "Direct Visualization (Otoscope / Anterior Rhinoscopy / Oropharyngeal Exam) & Soft-Tissue Neck / Chest X-Ray", expected: "Visualizes object in canal/nares; radiopaque coins/batteries/bones or unilateral hyperinflation/atelectasis on X-ray" }
+        ],
+        firstLine: "Ear Foreign Body: If live insect, drown FIRST with 2% Lidocaine, mineral oil, or olive oil before gentle removal; remove non-organic objects with alligator forceps, hook, or warm water irrigation (NEVER irrigate organic seeds/beans — they swell — or button batteries!); Nasal Foreign Body: Positive-pressure 'mother's kiss' or gentle hook/forceps extraction under direct vision (Route: Procedural • Duration: Immediate).",
+        secondLine: "BUTTON BATTERY in Nose/Ear/Esophagus (EMERGENCY): Immediate removal (causes liquefactive caustic necrosis within 2 hours — do NOT instill nose/ear drops before removal); Esophageal/Airway Foreign Body: Urgent ENT/Endoscopy referral for rigid/flexible bronchoscopy or esophagoscopy (Route: Procedural/Surgical • Duration: Immediate emergency).",
+        surgical: "Removal under general anesthesia in operating room for uncooperative children, deeply impacted ear/nasal objects, or any esophageal/tracheobronchial foreign body.",
+        nutrition: "Strict NPO if throat/esophageal/airway foreign body requires endoscopic removal under anesthesia.",
+        nonPharm: "Never push a foreign body deeper with cotton swabs or blind probing; keep small batteries, coins, beads, and nuts away from toddlers."
+      },
+      // --- ORAL & DENTAL CONDITIONS ---
+      {
+        section: "DEN-01", name: "DENTAL CARIES (TOOTH DECAY)", page: 809,
+        symptoms: ["Early stage: chalky white spot or brown/black pit/cavitation on tooth enamel, asymptomatic or mild sensitivity to sweet, cold, or hot foods/drinks", "Dentin progression: transient sharp toothache triggered by sweet/cold stimuli that resolves immediately once the stimulus is removed (no spontaneous throbbing pain or fever)"],
+        investigations: [
+          { test: "Intraoral Dental Mirror & Explorer Exam (+ Periapical / Bitewing Dental X-Ray)", expected: "Enamel/dentin cavitation without pulpal exposure or periapical radiolucency" }
+        ],
+        firstLine: "Dental referral for tooth restoration (excavation of carious dentin and composite/amalgam/glass-ionomer filling) + Analgesia PRN pain: Paracetamol 500–1000 mg PO q6–8h or Ibuprofen 400 mg PO TID (avoid routine antibiotics for uncomplicated caries) (Route: Dental/PO • Duration: Definitive).",
+        secondLine: "Topical fluoride varnish/gel application by dental professional to remineralize early non-cavitated white-spot enamel lesions (Route: Topical • Duration: Periodic).",
+        surgical: "Dental restorative filling or stainless-steel crown (primary teeth).",
+        nutrition: "Limit frequent intake of refined sugars, sweets, sticky snacks, and sugary/carbonated beverages.",
+        nonPharm: "Brush teeth twice daily with fluoride toothpaste (1000–1500 ppm), daily dental flossing, routine 6-monthly dental check-ups."
+      },
+      {
+        section: "DEN-02", name: "PULPITIS (REVERSIBLE & IRREVERSIBLE) AND DENTAL ABSCESS", page: 809,
+        symptoms: ["Irreversible Pulpitis: severe, spontaneous, throbbing toothache (especially at night or when lying down), prolonged lingering pain to hot/cold stimuli, poorly localized", "Periapical / Dentoalveolar Abscess: severe localized pain on biting/percussion, tender fluctuant vestibular/gingival swelling, pus discharge, facial cellulitis, or fever"],
+        investigations: [
+          { test: "Intraoral Exam (Tooth Percussion, Mobility, Swelling) & Periapical Dental X-Ray", expected: "Deep carious lesion reaching pulp chamber; tenderness to vertical percussion and periapical radiolucency if abscess formed" }
+        ],
+        firstLine: "Analgesia: Ibuprofen 400–600 mg PO TID (or Diclofenac 50 mg PO BID–TID) ± Paracetamol 1000 mg PO TID + Prompt Dental Intervention (pulpectomy/root canal therapy or tooth extraction + incision & drainage if fluctuant abscess) (Route: PO + Dental • Duration: 3–5 days).",
+        secondLine: "Add Antibiotics ONLY if spreading facial cellulitis, fever, lymphadenopathy, or immunocompromised (NEVER antibiotics alone without drainage/dental care): Amoxicillin 500 mg PO TID PLUS Metronidazole 500 mg PO TID (or Amoxicillin-clavulanate 625 mg PO TID) for 5–7 days; Penicillin allergy: Clindamycin 300 mg PO TID–QID ×5–7 days (Route: PO • Duration: 5–7 days).",
+        surgical: "Urgent incision and drainage of fluctuant intraoral/extraoral dentoalveolar abscess, root canal therapy (endodontics), or extraction of non-restorable tooth.",
+        nutrition: "Soft, lukewarm diet; avoid very hot, cold, or hard foods on affected side.",
+        nonPharm: "Warm salt-water mouth rinses after drainage; monitor closely for red flags of deep neck space spread (trismus, floor-of-mouth elevation, dysphagia)."
+      },
+      {
+        section: "DEN-03", name: "GINGIVITIS (ACUTE & CHRONIC)", page: 809,
+        symptoms: ["Erythematous, edematous, boggy gingival margins that bleed easily upon toothbrushing or gentle probing", "Absence of clinical attachment loss, deep periodontal pockets, or tooth mobility (reversible inflammation confined to gingiva); ANUG presents with painful punched-out interdental papillae and fetid halitosis"],
+        investigations: [
+          { test: "Periodontal Probing & Plaque/Calculus Inspection", expected: "Bleeding on probing with pseudo-pockets ≤3 mm and intact alveolar bone on X-ray" }
+        ],
+        firstLine: "Professional dental scaling and plaque/calculus removal + Chlorhexidine gluconate 0.12–0.2% mouthwash (10–15 mL rinsed for 30–60 seconds BID for 7–14 days, spit out) + Proper brushing and flossing (Route: Topical oral rinse • Duration: 7–14 days).",
+        secondLine: "Acute Necrotizing Ulcerative Gingivitis (ANUG — painful necrotic papillae, metallic taste, fever/adenopathy): Metronidazole 500 mg PO TID for 5–7 days + Chlorhexidine 0.12% or 1.5% Hydrogen peroxide mouthwash + Gentle debridement (Route: PO + Topical • Duration: 5–7 days).",
+        surgical: "Not applicable.",
+        nutrition: "Balanced diet rich in Vitamin C (fruits and vegetables); avoid tobacco and sugary snacks.",
+        nonPharm: "Twice-daily soft-bristle toothbrushing with fluoride toothpaste, daily interdental flossing, smoking cessation, screen for HIV/malnutrition in ANUG."
+      },
+      {
+        section: "DEN-04", name: "PERIODONTITIS", page: 809,
+        symptoms: ["Chronic gingival bleeding, halitosis, gingival recession ('long teeth'), purulent exudate from gum line, pain on chewing, and progressive tooth mobility or drifting", "Deep periodontal pockets (≥4–6 mm) with alveolar bone loss"],
+        investigations: [
+          { test: "Full-Mouth Periodontal Probing & Dental Panoramic / Periapical Radiographs", expected: "Clinical attachment loss with periodontal pockets ≥4 mm and horizontal/vertical alveolar bone resorption on X-ray" },
+          { test: "Fasting Blood Glucose / HbA1c (screen for bidirectional Diabetes Mellitus link)", expected: "Screens for undiagnosed or poorly controlled diabetes mellitus" }
+        ],
+        firstLine: "Dental specialist referral for deep scaling and root planing (subgingival debridement) + Chlorhexidine gluconate 0.12–0.2% mouthwash BID ×2 weeks + Meticulous daily plaque control (Route: Dental/Topical • Duration: Ongoing).",
+        secondLine: "Aggressive / Acute Periodontal Abscess: Drainage through periodontal pocket + Amoxicillin 500 mg PO TID + Metronidazole 500 mg PO TID (or Doxycycline 100 mg PO daily) for 7 days (Route: PO • Duration: 7 days).",
+        surgical: "Periodontal flap surgery, bone grafting, or extraction of hopeless hypermobile teeth by dentist/periodontist.",
+        nutrition: "Nutritious diet low in refined sugars; optimal glycemic control in diabetic patients.",
+        nonPharm: "MANDATORY smoking cessation (major risk factor for periodontal destruction), interdental brushes/flossing, 3–6 monthly periodontal maintenance."
+      },
+      {
+        section: "DEN-05", name: "LUDWIG'S ANGINA", page: 809,
+        symptoms: ["Rapidly spreading bilateral cellulitis of the submandibular, sublingual, and submental spaces (usually from infected mandibular 2nd/3rd molar)", "Fever, severe trismus, dysphagia, drooling, muffled 'hot-potato' voice, firm 'woody' brawny induration of the submandibular neck, and superior/posterior elevation of the tongue and floor of mouth threatening acute airway obstruction"],
+        investigations: [
+          { test: "Immediate Airway Assessment + CBC, Blood Cultures, Blood Glucose & Neck/Dental Imaging (if airway stable)", expected: "Marked leukocytosis; screens for diabetes/immunocompromise (never delay airway control or IV antibiotics for imaging)" }
+        ],
+        firstLine: "AIRWAY EMERGENCY — Immediate upright positioning, O2, urgent ENT/anesthesia readiness for awake fiberoptic intubation or surgical tracheostomy + High-dose Broad-Spectrum IV Antibiotics: Ceftriaxone 2 g IV daily (or Benzylpenicillin 4 million IU IV q4h) PLUS Metronidazole 500 mg IV q8h (OR Ampicillin-Sulbactam 3 g IV q6h / Clindamycin 900 mg IV q8h) (Route: IV • Duration: 7–14 days).",
+        secondLine: "Add Vancomycin 15–20 mg/kg IV q12h if MRSA suspected or severe septic shock; short-course Dexamethasone 8–10 mg IV q8h ×24–48h per specialist to reduce acute airway edema (Route: IV • Duration: 24–48h / 7–14d).",
+        surgical: "Urgent surgical decompression/incision and drainage of submandibular/sublingual spaces AND extraction of the offending mandibular tooth once airway is secured.",
+        nutrition: "Strict NPO until airway is secured and swallowing is safe; NG tube or IV nutritional support post-op.",
+        nonPharm: "Continuous pulse oximetry, respiratory rate, and airway monitoring in ICU/HDU; treat underlying diabetes mellitus."
+      },
+      // --- GYNECOLOGY & OBSTETRICS (REMAINING) ---
+      {
+        section: "OBG-13", name: "PRETERM LABOR", page: 899,
+        symptoms: ["Regular painful uterine contractions (≥4 in 20 minutes or ≥8 in 60 minutes) occurring between 24–28 weeks and 36+6 weeks gestation", "Accompanied by progressive cervical effacement (≥80%) and/or cervical dilation (≥2 cm), pelvic pressure, low backache, or mucoid/blood-tinged vaginal show"],
+        investigations: [
+          { test: "Sterile Speculum Exam, Obstetric Ultrasound (Gestational Age, Presentation, Amniotic Fluid, Placenta) & Fetal Heart Rate", expected: "Confirms gestational age (<37 wks), cervical change, fetal presentation, and excludes placenta previa or abruption" },
+          { test: "Urinalysis/Culture, High Vaginal Swab, CBC & Malaria Film", expected: "Screens for precipitating UTI, bacterial vaginosis, chorioamnionitis, or malaria" }
+        ],
+        firstLine: "Between 24–34 weeks gestation (with intact membranes & no chorioamnionitis/fetal distress): Antenatal Corticosteroids for fetal lung maturation — Dexamethasone 6 mg IM q12h ×4 doses (or Betamethasone 12 mg IM q24h ×2 doses) PLUS Short-term Tocolysis (up to 48h to allow steroid effect/transfer) — Nifedipine 20 mg PO stat, then 10–20 mg PO q6–8h for 48h (avoid if hypotensive or MgSO4 used) (Route: IM + PO • Duration: 48 hours).",
+        secondLine: "Fetal Neuroprotection (if delivery imminent at <32 weeks): Magnesium Sulfate 4 g IV over 20 min followed by 1 g/hr IV infusion until birth (max 24h); GBS intrapartum prophylaxis: Ampicillin 2 g IV stat then 1 g IV q4h (or Benzylpenicillin 5M IU IV then 2.5M IU q4h) during active labor (Route: IV • Duration: Intrapartum).",
+        surgical: "Cesarean section ONLY for standard obstetric indications (e.g., malpresentation, fetal distress, placenta previa) — avoid routine episiotomy; prepare neonatal resuscitation team.",
+        nutrition: "Light oral fluids/diet; IV hydration if needed.",
+        nonPharm: "Do NOT use tocolytics if chorioamnionitis, severe preeclampsia/eclampsia, antepartum hemorrhage, fetal distress, or lethal anomaly is present; arrange Kangaroo Mother Care (KMC) immediately after birth."
+      },
+      {
+        section: "OBG-14", name: "PREMATURE RUPTURE OF MEMBRANES (PROM & PPROM)", page: 899,
+        symptoms: ["Sudden gush or continuous leakage of clear or pale-straw watery amniotic fluid from the vagina prior to the onset of regular labor contractions (Term PROM ≥37 wks; Preterm PROM <37 wks)", "Screen for chorioamnionitis: maternal fever ≥38°C, maternal tachycardia (>100 bpm), fetal tachycardia (>160 bpm), uterine tenderness, or foul-smelling amniotic fluid"],
+        investigations: [
+          { test: "Sterile Speculum Examination (AVOID digital vaginal exam!) + Nitrazine / Fern Test", expected: "Pooling of amniotic fluid in posterior vaginal fornix, alkaline pH (nitrazine turns dark blue), and ferning pattern on microscopy" },
+          { test: "Obstetric Ultrasound & CBC / CRP", expected: "Assesses oligohydramnios, gestational age, and fetal presentation; leukocytosis (>15,000) suggests chorioamnionitis" }
+        ],
+        firstLine: "AVOID digital vaginal examinations until active labor! Preterm PROM (<37 weeks, no infection): Latency Antibiotics — Erythromycin 250 mg PO QID for 10 days (plus Ampicillin 2 g IV q6h ×48h then Amoxicillin 500 mg PO TID ×5 days; AVOID Amoxicillin-clavulanate due to neonatal NEC risk) + Dexamethasone 6 mg IM q12h ×4 doses (if 24–34 weeks); Term PROM (≥37 weeks): Induction of labor with Oxytocin IV infusion if spontaneous labor does not start within 6–12h (plus Ampicillin IV if PROM >18h) (Route: PO/IM/IV • Duration: Up to 10 days / Delivery).",
+        secondLine: "Chorioamnionitis at ANY gestational age: Immediate broad-spectrum IV antibiotics (Ampicillin 2 g IV q6h + Gentamicin 5 mg/kg IV daily + Metronidazole 500 mg IV q8h) AND expeditious delivery (induction or Cesarean as indicated) (Route: IV • Duration: Until afebrile 48h postpartum).",
+        surgical: "Cesarean section if malpresentation (breech/transverse), cord prolapse, fetal distress, or failed induction.",
+        nutrition: "Light diet during expectant management; NPO if Cesarean section planned.",
+        nonPharm: "Monitor maternal temperature, pulse, uterine tenderness, and fetal heart rate every 4 hours; clean perineal pads."
+      },
+      {
+        section: "OBG-15", name: "OBSTRUCTED LABOR", page: 899,
+        symptoms: ["Failure of descent of the fetal presenting part despite strong, frequent uterine contractions due to mechanical barrier (CPD, malpresentation, hydrocephalus)", "Maternal exhaustion, dehydration, fever, tachycardia, Bandl's pathological retraction ring across abdomen, tender lower uterine segment, edematous cervix, severe caput/molding, and bloody/meconium-stained urine"],
+        investigations: [
+          { test: "Partograph Monitoring, Abdominal/Pelvic Exam & Fetal Heart Rate", expected: "Cervical dilation crosses action line with arrest of descent despite adequate contractions; severe caput succedaneum and 3+ molding" },
+          { test: "CBC, Blood Group/Crossmatch (2–4 units PRBCs), RFTs/Electrolytes & Urinalysis", expected: "Hemoconcentration, metabolic acidosis, hematuria (bladder compression injury), and crossmatched blood for surgery" }
+        ],
+        firstLine: "IMMEDIATE resuscitation: 2 wide-bore IV lines with Normal Saline/Ringer's Lactate (correct dehydration/ketoacidosis) + Continuous Foley catheterization (monitor urine volume & hematuria) + Broad-spectrum IV Antibiotics: Ampicillin 2 g IV q6h + Gentamicin 5 mg/kg IV daily + Metronidazole 500 mg IV q8h (or Ceftriaxone + Metronidazole) + STOP Oxytocin immediately if running (Route: IV • Duration: Immediate & 5–7 days post-op).",
+        secondLine: "Prepare for immediate neonatal resuscitation at delivery; inspect carefully for uterine rupture (sudden cessation of contractions, easily palpable fetal parts, maternal shock) (Route: IV • Duration: Acute).",
+        surgical: "Emergent Cesarean Section (if fetus alive or viable) OR destructive delivery/craniotomy ONLY by skilled obstetrician if confirmed intrauterine fetal demise and safe criteria met; immediate laparotomy (repair or hysterectomy) if uterine rupture.",
+        nutrition: "Strict NPO in preparation for emergency surgery.",
+        nonPharm: "Leave Foley catheter in situ for 7–14 days post-delivery if prolonged bladder compression/hematuria to prevent vesicovaginal fistula (VVF)."
+      },
+      {
+        section: "OBG-16", name: "FETAL DISTRESS (NON-REASSURING FETAL HEART RATE)", page: 899,
+        symptoms: ["Abnormal fetal heart rate pattern on auscultation/CTG: persistent fetal bradycardia (<110 bpm for >10 min), fetal tachycardia (>160 bpm), late decelerations, or severe variable decelerations", "Thick dark-green meconium-stained amniotic fluid (especially in vertex presentation)"],
+        investigations: [
+          { test: "Continuous Electronic Fetal Monitoring (CTG) / Pinard Auscultation & Vaginal Exam", expected: "Identifies recurrent late/variable decelerations or bradycardia; vaginal exam rules out umbilical cord prolapse or rapid cervical dilation" }
+        ],
+        firstLine: "Intrauterine Resuscitation IMMEDIATELY: Turn mother to Left Lateral Decubitus position (relieves aortocaval compression) + STOP Oxytocin infusion immediately + Administer High-flow O2 (8–10 L/min via face mask) + Rapid IV Crystalloid bolus (Normal Saline/Ringer's Lactate 500–1000 mL) + Vaginal exam to exclude cord prolapse (Route: IV/Inhalation/Positional • Duration: Immediate).",
+        secondLine: "If uterine hyperstimulation/tachysystole (>5 contractions in 10 min) persists after stopping oxytocin: Acute tocolysis with Terbutaline 0.25 mg SC single dose (or Nifedipine) while preparing for delivery (Route: SC/PO • Duration: Single dose).",
+        surgical: "Expeditious delivery if FHR fails to recover within 10–15 minutes: Assisted instrumental vaginal delivery (Vacuum/Forceps) if cervix is fully dilated and head engaged, OR Emergent Cesarean Section.",
+        nutrition: "Strict NPO in preparation for possible emergency Cesarean section.",
+        nonPharm: "Alert pediatric/neonatal resuscitation team to be present at delivery."
+      },
+      {
+        section: "OBG-17", name: "UMBILICAL CORD PROLAPSE", page: 899,
+        symptoms: ["Palpation of a pulsating (or non-pulsating) loop of umbilical cord below or alongside the fetal presenting part in the vagina after rupture of membranes", "Sudden severe fetal bradycardia (<110 bpm) or deep variable decelerations immediately following membrane rupture"],
+        investigations: [
+          { test: "Immediate Sterile Vaginal Examination & Fetal Heart Rate Check", expected: "Palpable umbilical cord in vaginal canal/introitus with assessment of cord pulsations and cervical dilation" }
+        ],
+        firstLine: "OBSTETRIC EMERGENCY — Relieve cord compression IMMEDIATELY: Insert sterile gloved hand into vagina and push the fetal presenting part UPWARD off the pelvic brim/cord continuously until delivery + Place mother in steep Knee-Chest position or exaggerated Sims/Trendelenburg position (hips elevated on pillows) + STOP Oxytocin + High-flow O2 + IV line & crossmatch (Route: Manual/Positional/IV • Duration: Continuous until delivery).",
+        secondLine: "Bladder filling technique (instill 500–700 mL Normal Saline into urinary bladder via Foley catheter and clamp) + Terbutaline 0.25 mg SC to inhibit contractions ONLY if transport to operating room is delayed (Route: Procedural/SC • Duration: Bridge to surgery).",
+        surgical: "EMERGENT Cesarean Section (within 15–30 minutes if fetus is alive, keeping examiner's hand elevating presenting part until baby is extracted); Assisted vaginal delivery (Vacuum/Forceps) ONLY if cervix is 10 cm dilated and head is low on perineum.",
+        nutrition: "Strict NPO for emergency general/spinal anesthesia.",
+        nonPharm: "Do NOT attempt to push the prolapsed cord back into the uterus; keep exposed cord warm and moist with sterile saline gauze; neonatal resuscitation team ready."
+      },
+      {
+        section: "OBG-18", name: "LACTATIONAL MASTITIS AND BREAST ABSCESS", page: 899,
+        symptoms: ["Mastitis: unilateral, painful, wedge-shaped erythematous, warm, swollen area of the breast in a breastfeeding mother (usually 2–6 weeks postpartum), accompanied by high fever (>38.5°C), chills, and flu-like myalgias", "Breast Abscess: persistent fever and a localized, exquisitely tender, fluctuant mass within the breast despite 48h of antibiotics"],
+        investigations: [
+          { test: "Clinical Breast Examination (+ Breast Ultrasound & Pus Culture if fluctuant mass)", expected: "Wedge-shaped cellulitis/induration in mastitis; well-defined hypoechoic fluid collection in breast abscess" }
+        ],
+        firstLine: "Effective milk drainage (continue frequent breastfeeding or pumping, starting on affected breast) + Analgesia (Ibuprofen 400 mg PO TID or Paracetamol 1000 mg PO TID) + Anti-staphylococcal Antibiotic: Cloxacillin 500 mg PO QID OR Cephalexin 500 mg PO QID OR Amoxicillin-clavulanate 625 mg PO TID for 10 days (Route: PO • Duration: 10 days).",
+        secondLine: "Penicillin allergy or suspected MRSA: Clindamycin 300–450 mg PO TID (or Erythromycin 500 mg PO QID) for 10 days; Severe systemic sepsis: Cloxacillin 1–2 g IV q6h or Ceftriaxone IV (Route: PO/IV • Duration: 10 days).",
+        surgical: "Ultrasound-guided needle aspiration (repeated every 2–3 days) OR surgical incision and drainage (radial/circumareolar incision avoiding lactiferous ducts) for Breast Abscess.",
+        nutrition: "Generous oral hydration and nutritious maternal diet.",
+        nonPharm: "Reassure mother that continuing to breastfeed from BOTH breasts is safe and essential for recovery; warm compresses before feeds and cool compresses after feeds; check infant latch."
+      },
+      {
+        section: "OBG-19", name: "MENSTRUAL DISORDERS (DYSMENORRHEA, AMENORRHEA & ABNORMAL UTERINE BLEEDING)", page: 899,
+        symptoms: ["Primary Dysmenorrhea: recurrent crampy suprapubic/lower back pain starting just before or with menses (lasting 48–72h) with normal pelvic exam", "Amenorrhea: absence of menses by age 15 (primary) or ≥3–6 months in previously menstruating woman (secondary); AUB: heavy (HMB), prolonged, intermenstrual, or postmenopausal bleeding (PALM-COEIN)"],
+        investigations: [
+          { test: "Urine Pregnancy Test (Beta-hCG — MANDATORY FIRST TEST in Amenorrhea & AUB) + CBC", expected: "Excludes pregnancy/ectopic/abortion; CBC detects iron-deficiency anemia in AUB" },
+          { test: "Pelvic Ultrasound + TSH, Prolactin, FSH/LH (in Amenorrhea) / Endometrial Biopsy (if age >45 or postmenopausal AUB)", expected: "Ultrasound detects fibroids, polyps, adenomyosis, or PCOS; labs identify thyroid/hyperprolactinemia/ovarian failure" }
+        ],
+        firstLine: "Primary Dysmenorrhea: Ibuprofen 400–600 mg PO TID or Mefenamic acid 500 mg PO TID (start at onset of menses/pain ×2–3 days) ± Combined Oral Contraceptives (COCs); Acute Heavy AUB (hemodynamically stable): Tranexamic acid 1 g PO TID–QID ×4–5 days + Mefenamic acid 500 mg TID + High-dose COCs (1 tab TID ×7 days then daily ×21 days) or Norethisterone 5 mg PO TID ×10–21 days + Ferrous sulfate 325 mg BID–TID; Secondary Amenorrhea (after pregnancy excluded): treat underlying cause (hypothyroidism, hyperprolactinemia with Bromocriptine/Cabergoline, or PCOS cycle regulation with COCs/cyclic Progestin) (Route: PO • Duration: Cyclic / 3–6 mos).",
+        secondLine: "Severe life-threatening acute AUB with hemodynamic instability: IV crystalloid resuscitation + Blood transfusion + Conjugated Equine Estrogen 25 mg IV q4–6h (up to 24h) + Tranexamic acid 1 g IV q8h (Route: IV • Duration: Acute).",
+        surgical: "Endometrial sampling/hysteroscopy/D&C for refractory acute AUB or postmenopausal bleeding (to exclude endometrial hyperplasia/carcinoma); polypectomy/myomectomy/hysterectomy per pathology.",
+        nutrition: "Iron- and folate-rich diet with Vitamin C for women with heavy menstrual bleeding.",
+        nonPharm: "Lower abdominal heating pad and regular aerobic exercise for dysmenorrhea; menstrual calendar tracking."
+      },
+      {
+        section: "OBG-20", name: "CONTRACEPTION AND FAMILY PLANNING", page: 899,
+        symptoms: ["Client seeking safe, effective spacing or limiting of pregnancy, postpartum/post-abortion contraception, or emergency contraception", "Assess medical eligibility (WHO MEC): breastfeeding status, hypertension, migraine with aura, DVT/PE history, smoking ≥35 yrs, liver disease, and pregnancy exclusion"],
+        investigations: [
+          { test: "Blood Pressure Measurement, Focused Medical History & Pregnancy Exclusion Checklist (or Urine hCG)", expected: "BP <140/90 mmHg required before initiating Combined Oral Contraceptives (COCs); confirms client is not currently pregnant" }
+        ],
+        firstLine: "Long-Acting Reversible Contraception (LARC — highest efficacy): Copper-T 380A IUD (effective up to 10–12 years; also works as emergency contraception within 5 days) OR Etonogestrel/Levonorgestrel Subdermal Implant (Implanon NXT 3 yrs / Jadelle 5 yrs); Injectable: Depot Medroxyprogesterone Acetate (DMPA) 150 mg IM (or 104 mg SC) every 3 months (13 weeks); Oral Pills: Combined Oral Contraceptive (Levonorgestrel/Ethinylestradiol) 1 pill PO daily (avoid in breastfeeding <6 mos, HTN, migraine with aura) OR Progestin-Only Pill (POP) daily (safe during breastfeeding) (Route: IUD/SC/IM/PO • Duration: Per method).",
+        secondLine: "Emergency Contraception (within 72–120 hours of unprotected intercourse): Levonorgestrel 1.5 mg PO single dose (or 0.75 mg ×2 doses 12h apart) OR Ulipristal acetate 30 mg PO single dose OR Copper IUD insertion within 5 days; Barrier: Male/Female Condoms (dual protection against STIs/HIV) (Route: PO/IUD/Barrier • Duration: Single dose / Ongoing).",
+        surgical: "Permanent surgical sterilization after thorough informed consent: Bilateral Tubal Ligation (BTL) for women or No-Scalpel Vasectomy (NSV) for men.",
+        nutrition: "Balanced diet; Calcium & Vitamin D intake if long-term DMPA user.",
+        nonPharm: "Informed choice counseling on expected bleeding changes (e.g., spotting/amenorrhea with DMPA/implants), missed-pill instructions, dual protection with condoms for STI/HIV prevention."
+      },
+      // --- PEDIATRICS (REMAINING) ---
+      {
+        section: "PED-11", name: "NEONATAL RESUSCITATION AND BIRTH ASPHYXIA (HIE)", page: 845,
+        symptoms: ["Failure to initiate and sustain spontaneous breathing at birth: apnea, gasping respirations, limp muscle tone, cyanosis/pallor, and heart rate <100 bpm", "Hypoxic-Ischemic Encephalopathy (HIE — Sarnat stages): altered consciousness (hyperalert → lethargic → comatose), hypotonia/flaccidity, weak/absent Moro & suck reflexes, and neonatal seizures within 6–24 hours"],
+        investigations: [
+          { test: "1-, 5-, and 10-Minute Apgar Scores, Pulse Oximetry (Pre-ductal Right Hand) & Point-of-Care Blood Glucose", expected: "Apgar <7 at 5 min; monitors target pre-ductal SpO2 progression and screens for post-asphyxia hypoglycemia (<45 mg/dL)" },
+          { test: "Electrolytes (Na+, Ca2+), RFTs, LFTs & Cranial Ultrasound (in NICU)", expected: "Monitors for SIADH hyponatremia, hypocalcemia, acute tubular necrosis, and cerebral edema" }
+        ],
+        firstLine: "Helping Babies Breathe / NRP Golden Minute: Dry thoroughly, remove wet linen, keep warm under radiant warmer, position head in neutral 'sniffing' position, clear airway ONLY if obstructed → If apneic/gasping or HR <100 bpm at 60 sec: Start Positive Pressure Ventilation (PPV) with self-inflating bag & mask at 40–60 breaths/min using room air (21% O2 for term; 21–30% for preterm) → If HR remains <60 bpm after 30 sec of effective PPV: Start 3:1 Chest Compressions + PPV with 100% O2 → If HR <60 bpm despite ventilation & compressions: Epinephrine (1:10,000, 0.1 mg/mL) 0.01–0.03 mg/kg (0.1–0.3 mL/kg) IV via umbilical vein (Route: Respiratory/IV • Duration: Immediate resuscitation).",
+        secondLine: "Post-Resuscitation HIE Care: Maintain normothermia (36.5–37.5°C — avoid hyperthermia), restrict fluids slightly (50–60 mL/kg/day 10% Dextrose on Day 1) to prevent cerebral edema, maintain blood glucose 50–110 mg/dL; Neonatal Seizures: Phenobarbital 20 mg/kg IV loading over 15–20 min (repeat 10 mg/kg up to 40 mg/kg total if needed) (Route: IV • Duration: Acute NICU).",
+        surgical: "Endotracheal intubation for prolonged PPV or diaphragmatic hernia.",
+        nutrition: "NPO initially in moderate-to-severe HIE (risk of necrotizing enterocolitis); start trophic expressed breast milk feeds once hemodynamically and neurologically stable.",
+        nonPharm: "Do NOT perform routine suctioning of vigorous babies born through meconium-stained liquor; monitor HR, RR, SpO2, temperature, urine output, and Sarnat neurological stage."
+      },
+      {
+        section: "PED-12", name: "NEONATAL HYPOGLYCEMIA", page: 846,
+        symptoms: ["Often asymptomatic in high-risk neonates (preterm, SGA/IUGR, LGA/infant of diabetic mother, birth asphyxia, sepsis, hypothermia)", "Symptomatic signs: jitteriness/tremors, irritability, high-pitched or weak cry, lethargy, poor feeding/sucking, apnea, cyanosis, hypotonia, hypothermia, or convulsions"],
+        investigations: [
+          { test: "Point-of-Care Heel-Prick Blood Glucose (confirmed by laboratory plasma glucose)", expected: "Blood glucose <45 mg/dL (<2.5 mmol/L) in any newborn (or <40 mg/dL in first 24h) requiring immediate treatment" },
+          { test: "Sepsis Screen & Temperature Check (if persistent/recurrent hypoglycemia)", expected: "Excludes underlying neonatal sepsis or hypothermia driving glucose consumption" }
+        ],
+        firstLine: "Asymptomatic Neonates (BG 25–45 mg/dL): Immediate breastfeeding or expressed breast milk/formula feed (10–15 mL/kg) and recheck BG in 30–60 min; Symptomatic OR Severe Hypoglycemia (BG <25 mg/dL or unable to feed): 10% Dextrose (D10W) 2 mL/kg (200 mg/kg) IV bolus over 1–2 min, immediately followed by continuous 10% Dextrose IV infusion at Glucose Infusion Rate (GIR) 6–8 mg/kg/min (80–100 mL/kg/day) (Route: IV/PO • Duration: Acute until normoglycemic).",
+        secondLine: "Persistent hypoglycemia despite GIR 8 mg/kg/min: Increase GIR stepwise up to 10–12 mg/kg/min (using 12.5%–15% Dextrose via central/umbilical line) + Hydrocortisone 2.5 mg/kg IV/PO q12h (or Glucagon 0.2 mg/kg IM/IV) + refer to tertiary NICU (Route: IV/IM • Duration: Acute).",
+        surgical: "Not applicable.",
+        nutrition: "Early skin-to-skin contact and initiation of exclusive breastfeeding within 30–60 minutes of birth for all newborns; feed every 2–3 hours.",
+        nonPharm: "NEVER give 40% or 50% hypertonic dextrose bolus to neonates (causes rebound hypoglycemia, hyperosmolarity, and intraventricular hemorrhage); recheck BG 30 min after every bolus/rate change and taper IV dextrose gradually as oral feeds increase."
+      },
+      {
+        section: "PED-13", name: "NEONATAL TETANUS", page: 847,
+        symptoms: ["Normal suck and cry for first 2–3 days of life, followed at Days 3–14 by progressive difficulty sucking/feeding and excessive crying", "Trismus ('lockjaw'), risus sardonicus, generalized rigidity, opisthotonus (arched back), and painful generalized tonic spasms triggered by touch, sound, or light in a newborn born to an unimmunized mother via unhygienic cord care"],
+        investigations: [
+          { test: "Clinical Diagnosis (History of unsterile umbilical cord cutting/dressing & unimmunized mother)", expected: "Characteristic trismus, risus sardonicus, and stimulus-induced generalized spasms in a newborn (do NOT delay treatment for lab tests)" },
+          { test: "Point-of-Care Blood Glucose, Serum Electrolytes & Sepsis Screen", expected: "Screens for hypoglycemia and concurrent neonatal bacterial omphalitis/sepsis" }
+        ],
+        firstLine: "Human Tetanus Immunoglobulin (TIG) 500 IU IM single dose (or Equine Tetanus Antitoxin 10,000 IU IM/IV after sensitivity test) + Metronidazole 15 mg/kg IV/NG loading then 7.5 mg/kg IV/NG q8h (or q12h if <7 days old) for 7–10 days + Spasm Control: Diazepam 0.1–0.2 mg/kg IV/PR q1–4h (or continuous IV infusion 10–40 mg/kg/day) + Clean umbilical stump with antiseptic (Route: IM/IV/PR • Duration: 7–10 days).",
+        secondLine: "Refractory muscle spasms despite Diazepam: Add Phenobarbital 20 mg/kg IV/IM loading then 5 mg/kg/day maintenance (or Chlorpromazine 0.5 mg/kg IV/NG q6h) + Magnesium sulfate IV infusion for autonomic instability (Route: IV/IM/NG • Duration: 1–3 weeks).",
+        surgical: "Not applicable (do NOT aggressively excise healed umbilical stump).",
+        nutrition: "Place nasogastric (NG) tube AFTER spasm control is achieved and give expressed breast milk (100–150 mL/kg/day divided q2–3h) to prevent aspiration and severe hypermetabolic weight loss.",
+        nonPharm: "Nurse in a dark, quiet, minimal-handling NICU isolation area, suction airway secretions gently before feeds, O2 therapy, vaccinate mother and baby with Tetanus Toxoid (TT) after recovery, clean-delivery & cord-care education."
+      },
+      {
+        section: "PED-14", name: "PERTUSSIS (WHOOPING COUGH)", page: 848,
+        symptoms: ["Catarrhal stage (1–2 weeks): mild coryza, sneezing, low-grade fever, and mild cough (most contagious phase)", "Paroxysmal stage (2–6 weeks): severe paroxysms of rapid consecutive coughs ending with a loud inspiratory 'whoop' and post-tussive vomiting, facial cyanosis, or subconjunctival hemorrhage; infants <6 months often present with apnea and cyanosis WITHOUT a whoop"],
+        investigations: [
+          { test: "Clinical Diagnosis + CBC with Differential (± Nasopharyngeal Swab PCR / Culture)", expected: "Marked leukocytosis (20,000–50,000/µL) with profound absolute lymphocytosis (>60–70% lymphocytes)" }
+        ],
+        firstLine: "Macrolide Antibiotic (eliminates Bordetella pertussis from nasopharynx and stops transmission; reduces severity if given in catarrhal stage): Azithromycin 10 mg/kg PO once daily for 5 days (adults: 500 mg Day 1 then 250 mg daily Days 2–5) OR Erythromycin 12.5 mg/kg (max 500 mg) PO QID for 7–14 days (avoid erythromycin in neonates <1 mo due to hypertrophic pyloric stenosis risk — use Azithromycin) (Route: PO • Duration: 5–14 days).",
+        secondLine: "Macrolide allergy or intolerance (age >2 months): Cotrimoxazole (TMP 8 mg/kg/day + SMX 40 mg/kg/day) PO in 2 divided doses for 14 days (Route: PO • Duration: 14 days).",
+        surgical: "Not applicable.",
+        nutrition: "Small, frequent, calorie-dense feeds immediately after coughing/vomiting paroxysms to prevent malnutrition and dehydration.",
+        nonPharm: "Admit infants <6 months or any child with apnea, cyanosis, or pneumonia for O2 and suctioning; avoid cough suppressants/sedatives; droplet isolation for 5 days of antibiotic therapy; post-exposure Azithromycin prophylaxis for household contacts & Pentavalent/DPT vaccination."
+      },
+      {
+        section: "PED-15", name: "ACUTE GLOMERULONEPHRITIS AND NEPHROTIC SYNDROME IN CHILDREN", page: 849,
+        symptoms: ["Pediatric Acute Post-Streptococcal Glomerulonephritis (APSGN): abrupt onset (1–3 weeks post-pharyngitis/impetigo) of gross tea/cola-colored hematuria, periorbital/facial edema, oliguria, and hypertension", "Pediatric Nephrotic Syndrome (typically Minimal Change Disease, ages 2–8 yrs): insidious generalized pitting edema (periorbital in morning, ascites, scrotal/pedal edema), frothy urine, and normal BP without gross hematuria"],
+        investigations: [
+          { test: "Urinalysis with Microscopy, 24h Urine Protein / Spot UPCR & Serum Albumin", expected: "APSGN: dysmorphic RBCs, RBC casts, sub-nephrotic proteinuria; Nephrotic: heavy proteinuria (>40 mg/m²/hr or >3+ dipstick, UPCR >2,000 mg/g) + hypoalbuminemia (<2.5 g/dL) + hypercholesterolemia" },
+          { test: "Serum Creatinine/BUN, Electrolytes, ASO Titer, Complement C3 & HBV/HCV/HIV", expected: "APSGN: elevated creatinine/BUN, positive ASO titer, and transiently low serum C3 (normalizes in 6–8 wks); Nephrotic: normal C3 and creatinine" }
+        ],
+        firstLine: "Pediatric APSGN: Salt & fluid restriction + Furosemide 1–2 mg/kg PO/IV BID (for edema & hypertension) + Nifedipine 0.25–0.5 mg/kg PO (or Hydralazine IV if hypertensive encephalopathy) + Penicillin V / Benzathine Penicillin G (if active streptococcal infection); Pediatric Idiopathic Nephrotic Syndrome: Prednisolone 2 mg/kg/day (or 60 mg/m²/day, max 60 mg) PO daily for 4–6 weeks, followed by 1.5 mg/kg (40 mg/m²) on alternate days for 4–6 weeks then slow taper + Furosemide 1–2 mg/kg PRN severe edema (Route: PO/IV • Duration: 2–3 mos).",
+        secondLine: "Steroid-resistant, steroid-dependent, or frequently relapsing Pediatric Nephrotic Syndrome (or atypical features: age <1 yr or >10 yrs, gross hematuria, low C3, hypertension, renal failure): Refer to pediatric nephrologist for renal biopsy and steroid-sparing agents (Cyclophosphamide, Levamisole, Mycophenolate, or Cyclosporine) (Route: PO/IV • Duration: Per specialist).",
+        surgical: "Renal biopsy at tertiary pediatric nephrology center for atypical or steroid-resistant cases; acute peritoneal/hemodialysis if severe oliguric AKI/hyperkalemia in APSGN.",
+        nutrition: "No-added-salt diet (<2 g/day) during edematous/hypertensive phase; normal protein intake (do NOT restrict protein in growing children); Calcium + Vitamin D supplementation during prolonged steroid therapy.",
+        nonPharm: "Daily morning weight, BP, and urine protein dipstick monitoring; screen for TB before starting high-dose Prednisolone; pneumococcal vaccination and prompt treatment of spontaneous bacterial peritonitis/cellulitis."
+      },
+      {
+        section: "PED-16", name: "SICKLE CELL DISEASE (VASO-OCCLUSIVE CRISIS & ACUTE CHEST SYNDROME)", page: 850,
+        symptoms: ["Vaso-Occlusive Pain Crisis (VOC): acute severe bone, joint, back, abdominal, or dactylitis ('hand-foot syndrome') pain triggered by dehydration, cold, infection, or hypoxia", "Severe complications: Acute Chest Syndrome (fever, chest pain, tachypnea, hypoxia, new pulmonary infiltrate), Splenic Sequestration (sudden massive splenomegaly + rapid Hb drop/shock), Aplastic Crisis, Stroke, or Priapism"],
+        investigations: [
+          { test: "CBC, Reticulocyte Count, Peripheral Blood Smear & Hemoglobin Electrophoresis", expected: "Chronic hemolytic anemia (baseline Hb 6–9 g/dL), sickle-shaped RBCs/target cells, elevated reticulocytes (low in aplastic crisis), and predominant HbS" },
+          { test: "Pulse Oximetry (SpO2), Chest X-Ray, Blood Cultures & Blood Group/Crossmatch", expected: "New pulmonary infiltrate + hypoxemia in Acute Chest Syndrome; crossmatched blood for severe anemia/sequestration" }
+        ],
+        firstLine: "Acute Vaso-Occlusive Crisis: Aggressive Oral/IV Hydration (1.5× maintenance fluids using Normal Saline/5% Dextrose-0.45% NS) + Prompt Multimodal Analgesia within 30 min (Paracetamol 15 mg/kg q6h + Ibuprofen 10 mg/kg q8h; add Morphine 0.1–0.15 mg/kg IV/SC q3–4h for severe pain) + O2 ONLY if SpO2 <92–95% + Keep warm; Acute Chest Syndrome / Febrile Crisis: Add Ceftriaxone 75–100 mg/kg IV daily PLUS Azithromycin 10 mg/kg PO daily (Route: IV/PO/SC • Duration: Acute).",
+        secondLine: "Simple PRBC Transfusion (10–15 mL/kg slowly, target Hb ~10 g/dL — avoid over-transfusion >10–11 g/dL due to hyperviscosity) for acute splenic sequestration, aplastic crisis, symptomatic severe anemia (Hb <5 g/dL), or Acute Chest Syndrome; Chronic Disease-Modifying Therapy: Hydroxyurea 15–20 mg/kg PO once daily (titrate to 30–35 mg/kg/day with CBC monitoring) + Lifelong Folic Acid 1–5 mg PO daily + Penicillin V prophylaxis (125 mg BID <3 yrs; 250 mg BID ≥3 yrs until age ≥5 yrs) (Route: IV/PO • Duration: Acute / Lifelong).",
+        surgical: "Exchange blood transfusion (at specialized center) for acute ischemic stroke, severe Acute Chest Syndrome, or refractory priapism; surgical splenectomy after recurrent splenic sequestration.",
+        nutrition: "High daily oral fluid intake (at least 2–3 L/day in older children/adults) and daily Folic Acid supplementation.",
+        nonPharm: "Full immunization including Pneumococcal (PCV + PPSV23), Hib, Meningococcal, and Influenza vaccines; malaria chemoprophylaxis/LLINs; avoid extreme cold, dehydration, and high altitude."
+      }
+    ];
+    const SPECIFIC_DIAGNOSES = [...RAW_SPECIFIC_DIAGNOSES].sort((a, b) => a.name.localeCompare(b.name));
+    let completedCases = 0;
+    let selectedDiagnosis = null;
+    let workflowMode = "4page";
+    let selectedIds = new Set();
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function switchView(viewId, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+    function showStep(stepId) {
+      document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+      document.getElementById(stepId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function getAlphaOrderedMatches(query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return [];
+      const startsWithMatches = SPECIFIC_DIAGNOSES.filter(d => d.name.toLowerCase().startsWith(q));
+      const wordStartsMatches = SPECIFIC_DIAGNOSES.filter(d => {
+        const lower = d.name.toLowerCase();
+        if (lower.startsWith(q)) return false;
+        return lower.split(/[\s\-()\/,]+/).some(word => word.startsWith(q));
+      });
+      const containsMatches = SPECIFIC_DIAGNOSES.filter(d => {
+        const lower = d.name.toLowerCase();
+        if (lower.startsWith(q)) return false;
+        if (lower.split(/[\s\-()\/,]+/).some(word => word.startsWith(q))) return false;
+        return lower.includes(q);
+      });
+      return [...startsWithMatches, ...wordStartsMatches, ...containsMatches];
+    }
+    function highlightMatch(text, query) {
+      const q = (query || "").trim();
+      if (!q) return escapeHtml(text);
+      const idx = text.toLowerCase().indexOf(q.toLowerCase());
+      if (idx === -1) return escapeHtml(text);
+      return escapeHtml(text.slice(0, idx)) +
+        "<mark>" + escapeHtml(text.slice(idx, idx + q.length)) + "</mark>" +
+        escapeHtml(text.slice(idx + q.length));
+    }
+    function setupAutocomplete(inputId, boxId, onSelectCallback) {
+      const inputEl = document.getElementById(inputId);
+      const boxEl = document.getElementById(boxId);
+      function renderSuggestions() {
+        const val = inputEl.value;
+        const matches = getAlphaOrderedMatches(val);
+        if (!val.trim() || matches.length === 0) {
+          boxEl.classList.remove("open");
+          boxEl.innerHTML = "";
+          return;
+        }
+        let html = `<div class="suggest-header"><span>Alphabetical Specific Diagnoses (${matches.length})</span><span>STG 4th Ed.</span></div>`;
+        matches.slice(0, 15).forEach(d => {
+          html += `
+            <div class="suggest-item" data-name="${escapeHtml(d.name)}">
+              <span class="suggest-title">${highlightMatch(d.name, val)}</span>
+              <span class="suggest-meta">Sec ${escapeHtml(d.section)} • p.${d.page}</span>
+            </div>`;
+        });
+        boxEl.innerHTML = html;
+        boxEl.classList.add("open");
+        boxEl.querySelectorAll(".suggest-item").forEach(item => {
+          item.addEventListener("mousedown", function (e) {
+            e.preventDefault();
+            const chosenName = this.getAttribute("data-name");
+            const found = SPECIFIC_DIAGNOSES.find(x => x.name === chosenName);
+            if (found) {
+              inputEl.value = found.name;
+              selectedDiagnosis = found;
+              boxEl.classList.remove("open");
+              if (onSelectCallback) onSelectCallback(found);
+            }
+          });
+        });
+      }
+      inputEl.addEventListener("input", () => {
+        selectedDiagnosis = null;
+        renderSuggestions();
+      });
+      inputEl.addEventListener("focus", renderSuggestions);
+      inputEl.addEventListener("blur", () => {
+        setTimeout(() => boxEl.classList.remove("open"), 160);
+      });
+    }
+    function resolveDiagnosisFromText(text) {
+      const q = (text || "").trim().toLowerCase();
+      if (!q) return null;
+      if (selectedDiagnosis && selectedDiagnosis.name.toLowerCase() === q) {
+        return selectedDiagnosis;
+      }
+      const exact = SPECIFIC_DIAGNOSES.find(d => d.name.toLowerCase() === q);
+      if (exact) return exact;
+      const ordered = getAlphaOrderedMatches(q);
+      return ordered.length > 0 ? ordered[0] : null;
+    }
+    function goStep2() {
+      const ccVal = document.getElementById("cc").value;
+      const dx = resolveDiagnosisFromText(ccVal);
+      if (!dx) {
+        alert("እባክህ ትክክለኛ Specific Diagnosis ስም አስገባ ወይም ከዝርዝሩ ምረጥ።");
+        document.getElementById("cc").focus();
+        return;
+      }
+      selectedDiagnosis = dx;
+      workflowMode = "4page";
+      const dur = document.getElementById("ccDuration").value.trim();
+      const sxHtml = dx.symptoms.map(s => `<div class="sx-pill">• ${escapeHtml(s)}</div>`).join("");
+      document.getElementById("step2Card").innerHTML = `
+        <div class="cc-tag">
+          <strong>Selected Diagnosis:</strong> ${escapeHtml(dx.name)} (Section ${escapeHtml(dx.section)} • STG p.${dx.page})
+          ${dur ? `<br><strong>Duration:</strong> ${escapeHtml(dur)}` : ""}
+        </div>
+        <div class="stg-sx-box">
+          <div class="stg-sx-title">STG 4th Ed. Characteristic Signs &amp; Symptoms</div>
+          <div class="sx-pill-list">${sxHtml}</div>
+        </div>
+      `;
+      showStep("step2");
+    }
+    function goStep3() {
+      if (!selectedDiagnosis) return;
+      const dx = selectedDiagnosis;
+      const rows = dx.investigations.map(inv => `
+        <tr>
+          <td><strong>${escapeHtml(inv.test)}</strong></td>
+          <td>${escapeHtml(inv.expected)}</td>
+        </tr>
+      `).join("");
+      document.getElementById("step3Card").innerHTML = `
+        <div class="cc-tag">
+          <strong>Diagnosis:</strong> ${escapeHtml(dx.name)} (Section ${escapeHtml(dx.section)} • STG p.${dx.page})
+        </div>
+        <h3>Recommended Diagnostic Investigations &amp; Expected Findings</h3>
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th>Investigation / Test</th>
+              <th>Expected / Diagnostic Finding</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      showStep("step3");
+    }
+    function renderTreatmentSummary(dx, isShortcut) {
+      const age = document.getElementById("age").value.trim();
+      const weight = document.getElementById("weight").value.trim();
+      const bp = document.getElementById("bp").value.trim();
+      const spo2 = document.getElementById("spo2").value.trim();
+      const dur = document.getElementById("ccDuration").value.trim();
+      let vitalsLine = [];
+      if (age) vitalsLine.push(`Age: ${escapeHtml(age)}`);
+      if (weight) vitalsLine.push(`Weight: ${escapeHtml(weight)} kg`);
+      if (bp) vitalsLine.push(`BP: ${escapeHtml(bp)} mmHg`);
+      if (spo2) vitalsLine.push(`SpO2: ${escapeHtml(spo2)}%`);
+      if (dur && !isShortcut) vitalsLine.push(`Duration: ${escapeHtml(dur)}`);
+      const sxList = dx.symptoms.map(s => `<li>${escapeHtml(s)}</li>`).join("");
+      const invList = dx.investigations.map(i => `<li><strong>${escapeHtml(i.test)}:</strong> ${escapeHtml(i.expected)}</li>`).join("");
+      document.getElementById("step4Badge").textContent = isShortcut
+        ? "Page 2 of 2 • Direct Specific Diagnosis Treatment Summary"
+        : "Page 4 of 4 • Complete Specific Treatment Summary";
+      document.getElementById("finalSummary").innerHTML = `
+        <div class="final-dx-box" style="margin-top:0; margin-bottom:10px;">
+          <strong>FINAL SPECIFIC DIAGNOSIS:</strong> ${escapeHtml(dx.name)}<br>
+          <small>STG 4th Edition • Section ${escapeHtml(dx.section)} • Page ${dx.page}</small>
+          ${vitalsLine.length ? `<br><small><strong>Patient Vitals:</strong> ${vitalsLine.join(" | ")}</small>` : ""}
+        </div>
+        ${isShortcut ? `
+          <div class="teach-box">
+            <strong>Key Signs &amp; Symptoms:</strong>
+            <ul>${sxList}</ul>
+            <strong>Key Investigations:</strong>
+            <ul>${invList}</ul>
+          </div>
+        ` : ""}
+        <h3>1. First-Line Pharmacologic Treatment</h3>
+        <p style="font-size:0.9rem; margin:4px 0 10px;">${escapeHtml(dx.firstLine)}</p>
+        <h3>2. Second-Line / Alternative / Escalation Treatment</h3>
+        <p style="font-size:0.9rem; margin:4px 0 10px;">${escapeHtml(dx.secondLine)}</p>
+        <h3>3. Surgical / Procedural Intervention</h3>
+        <p style="font-size:0.9rem; margin:4px 0 10px;">${escapeHtml(dx.surgical)}</p>
+        <h3>4. Nutritional &amp; Dietary Management</h3>
+        <p style="font-size:0.9rem; margin:4px 0 10px;">${escapeHtml(dx.nutrition)}</p>
+        <h3>5. Non-Pharmacologic &amp; Follow-Up Care</h3>
+        <p style="font-size:0.9rem; margin:4px 0 4px;">${escapeHtml(dx.nonPharm)}</p>
+      `;
+      completedCases += 1;
+      document.getElementById("usagePill").textContent = `Cases Completed: ${completedCases}`;
+      document.getElementById("copyStatusMsg").textContent = "";
+      showStep("step4");
+    }
+    function goStep4() {
+      if (!selectedDiagnosis) return;
+      renderTreatmentSummary(selectedDiagnosis, false);
+    }
+    function goDirectPage2() {
+      const directVal = document.getElementById("directDiagnosis").value;
+      const dx = resolveDiagnosisFromText(directVal);
+      if (!dx) {
+        alert("እባክህ ትክክለኛ Specific Diagnosis ስም አስገባ ወይም ከዝርዝሩ ምረጥ።");
+        document.getElementById("directDiagnosis").focus();
+        return;
+      }
+      selectedDiagnosis = dx;
+      workflowMode = "2page";
+      renderTreatmentSummary(dx, true);
+    }
+    function copySummaryText() {
+      const text = document.getElementById("finalSummary").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyStatusMsg").textContent = "✓ Summary copied to clipboard!";
+      }).catch(() => {
+        document.getElementById("copyStatusMsg").textContent = "Copy failed — please select and copy manually.";
+      });
+    }
+    function formatDiagnosisForCopy(dx) {
+      return [
+        `${dx.name} (Section ${dx.section}, STG p.${dx.page})`,
+        `Signs & Symptoms: ${dx.symptoms.join("; ")}`,
+        `Investigations: ${dx.investigations.map(i => `${i.test} (${i.expected})`).join("; ")}`,
+        `1st Line: ${dx.firstLine}`,
+        `2nd Line: ${dx.secondLine}`,
+        `Surgical/Procedural: ${dx.surgical}`,
+        `Nutrition: ${dx.nutrition}`,
+        `Non-Pharmacologic: ${dx.nonPharm}`
+      ].join("\n");
+    }
+    function updateSelectionBar() {
+      const bar = document.getElementById("selectionBar");
+      const countText = document.getElementById("selectedCountText");
+      if (selectedIds.size > 0) {
+        countText.textContent = `${selectedIds.size} ተመርጠዋል`;
+        bar.classList.add("visible");
+      } else {
+        bar.classList.remove("visible");
+      }
+    }
+    function renderAllDiagnoses(filterText = "") {
+      const q = filterText.trim().toLowerCase();
+      const filtered = !q
+        ? SPECIFIC_DIAGNOSES
+        : SPECIFIC_DIAGNOSES.filter(d =>
+            d.name.toLowerCase().includes(q) ||
+            d.section.toLowerCase().includes(q) ||
+            String(d.page).includes(q) ||
+            d.firstLine.toLowerCase().includes(q) ||
+            d.secondLine.toLowerCase().includes(q)
+          );
+      document.getElementById("totalCountBadge").textContent = `ጠቅላላ: ${SPECIFIC_DIAGNOSES.length}`;
+      document.getElementById("visibleCountBadge").textContent = `የሚታዩ: ${filtered.length}`;
+      const container = document.getElementById("mainContent");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card"><p>ምንም ተዛማጅ Specific Diagnosis አልተገኘም።</p></div>`;
+        return;
+      }
+      let html = `<div class="items-grid">`;
+      filtered.forEach(dx => {
+        const isChecked = selectedIds.has(dx.name) ? "checked" : "";
+        html += `
+          <div class="diag-card">
+            <div>
+              <div class="diag-top">
+                <span class="sec-code">Sec ${escapeHtml(dx.section)}</span>
+                <span class="page-tag">Page ${dx.page}</span>
+              </div>
+              <div class="diag-name">${escapeHtml(dx.name)}</div>
+              <div class="diag-preview">${escapeHtml(dx.firstLine)}</div>
+            </div>
+            <div class="diag-actions">
+              <label class="select-check">
+                <input type="checkbox" class="dx-checkbox" data-name="${escapeHtml(dx.name)}" ${isChecked} style="width:auto;margin:0;" />
+                <span>ምረጥ</span>
+              </label>
+              <div style="display:flex;gap:5px;">
+                <button type="button" class="copy-btn use-btn" data-name="${escapeHtml(dx.name)}">Open CDS</button>
+                <button type="button" class="copy-btn single-copy-btn" data-name="${escapeHtml(dx.name)}">ቅዳ</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+      container.innerHTML = html;
+      container.querySelectorAll(".dx-checkbox").forEach(cb => {
+        cb.addEventListener("change", function () {
+          const name = this.getAttribute("data-name");
+          if (this.checked) selectedIds.add(name);
+          else selectedIds.delete(name);
+          updateSelectionBar();
+        });
+      });
+      container.querySelectorAll(".use-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const name = this.getAttribute("data-name");
+          const dx = SPECIFIC_DIAGNOSES.find(x => x.name === name);
+          if (dx) {
+            selectedDiagnosis = dx;
+            document.getElementById("directDiagnosis").value = dx.name;
+            switchView("clinicalView", document.querySelector(".tab-btn"));
+            renderTreatmentSummary(dx, true);
+          }
+        });
+      });
+      container.querySelectorAll(".single-copy-btn").forEach(btn => {
+        btn.addEventListener("click", function () {
+          const name = this.getAttribute("data-name");
+          const dx = SPECIFIC_DIAGNOSES.find(x => x.name === name);
+          if (dx) {
+            navigator.clipboard.writeText(formatDiagnosisForCopy(dx)).then(() => {
+              const orig = this.textContent;
+              this.textContent = "ተቀድቷል ✓";
+              this.classList.add("copied");
+              setTimeout(() => {
+                this.textContent = orig;
+                this.classList.remove("copied");
+              }, 1500);
+            });
+          }
+        });
+      });
+    }
+    // Initialize Autocompletes
+    setupAutocomplete("cc", "ccSuggest", () => {});
+    setupAutocomplete("directDiagnosis", "directSuggest", (dx) => {
+      renderTreatmentSummary(dx, true);
+    });
+    // Search & Selection Bar Wiring
+    const searchInputEl = document.getElementById("searchInput");
+    const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+    searchInputEl.addEventListener("input", () => {
+      clearSearchBtnEl.style.display = searchInputEl.value ? "block" : "none";
+      renderAllDiagnoses(searchInputEl.value);
+    });
+    clearSearchBtnEl.addEventListener("click", () => {
+      searchInputEl.value = "";
+      clearSearchBtnEl.style.display = "none";
+      renderAllDiagnoses("");
+    });
+    document.getElementById("copySelectedBtn").addEventListener("click", () => {
+      const selectedList = SPECIFIC_DIAGNOSES.filter(d => selectedIds.has(d.name));
+      const text = selectedList.map(formatDiagnosisForCopy).join("\n\n----------------------------------------\n\n");
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copySelectedBtn");
+        btn.textContent = "ተቀድቷል ✓";
+        setTimeout(() => { btn.textContent = "ቅዳ"; }, 1500);
+      });
+    });
+    document.getElementById("clearSelectionBtn").addEventListener("click", () => {
+      selectedIds.clear();
+      updateSelectionBar();
+      renderAllDiagnoses(searchInputEl.value);
+    });
+    renderAllDiagnoses("");
+  </script>
+</body>
+</html>
